@@ -28,9 +28,13 @@ h1, h2 { font: 400 2rem/1.08 var(--serif); }
 .mast { border-bottom: 1px solid #ffffff30; }
 .brand, .eyebrow, footer, #map-status { font: 700 .72rem/1.4 var(--mono); letter-spacing: .075em; }
 .brand { white-space: nowrap; }
-.brand span { font-size: 1.2rem; color: var(--amber); margin-right: 4px; }
+.brand > [aria-hidden] { font-size: 1.2rem; color: var(--amber); margin-right: 4px; }
 .mast-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
 .quiet { color: inherit; background: transparent; border: 1px solid #ffffff55; padding: 7px 11px; border-radius: 6px; font-size: .83rem; }
+.language-control { display: inline-flex; align-items: center; gap: 6px; font-size: .83rem; }
+.language-control select { min-height: 36px; padding: 4px; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); color: var(--ink); font: inherit; }
+.language-control select:focus-visible { outline: 3px solid #b96b31; outline-offset: 3px; }
+.guide .language-control { display: flex; justify-content: flex-end; }
 .quiet:hover { background: #ffffff19; }
 main { padding-top: 20px; }
 .hero {
@@ -99,7 +103,8 @@ footer { margin-top: 10px; }
 }
 @media (max-width: 540px) {
   .mast, main, footer { width: calc(100% - 24px); }
-  .mast { gap: 6px; }
+  .mast { gap: 8px; flex-wrap: wrap; }
+  .mast-actions { justify-content: flex-start; }
   .quiet { padding-inline: 8px; }
   .hero { min-height: 230px; background-position: 63% 57%; }
   .intro { font-size: .88rem; }

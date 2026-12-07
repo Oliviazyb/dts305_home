@@ -6,31 +6,54 @@
 <meta name="theme-color" content="#202839">
 <title>Recalculating the Way Home</title>
 <link rel="stylesheet" href="style.css">
+<script src="translations.js" defer></script>
 <script src="game.js" defer></script>
 </head>
 <body>
-<header class="mast"><span class="brand"><span aria-hidden="true">↳</span> WAY HOME</span><div class="mast-actions"><button id="help" class="quiet" type="button" aria-haspopup="dialog">How to play</button><button id="reset" class="quiet" type="button">Restart walk ↺</button></div></header>
+<header class="mast">
+  <span class="brand"><span aria-hidden="true">↳</span> <span class="brand-name" data-i18n="brand">WAY HOME</span></span>
+  <div class="mast-actions">
+    <label class="language-control">
+      <span data-i18n="language">Language</span>
+      <select data-language>
+        <option value="en" lang="en">English</option>
+        <option value="zh-CN" lang="zh-CN">简体中文</option>
+        <option value="fr" lang="fr">Français</option>
+      </select>
+    </label>
+    <button id="help" class="quiet" type="button" aria-haspopup="dialog" data-i18n="help">How to play</button>
+    <button id="reset" class="quiet" type="button" data-i18n="reset">Restart walk ↺</button>
+  </div>
+</header>
 <main>
   <section class="hero" aria-labelledby="game-title">
-    <h1 id="game-title">Recalculating<br><em>the Way Home</em></h1>
-    <p class="intro">You remember the address. The city remembers a different set of rules.</p>
+    <h1 id="game-title"><span data-i18n="title">Recalculating</span><br><em data-i18n="subtitle">the Way Home</em></h1>
+    <p class="intro" data-i18n="intro">You remember the address. The city remembers a different set of rules.</p>
   </section>
   <dialog id="guide" class="story guide" aria-labelledby="guide-title">
-    <h2 id="guide-title">How to play</h2>
-    <p>You start at the Station. Visit your old home or explore the neighborhood with Noor.</p>
+    <label class="language-control">
+      <span data-i18n="language">Language</span>
+      <select data-language>
+        <option value="en" lang="en">English</option>
+        <option value="zh-CN" lang="zh-CN">简体中文</option>
+        <option value="fr" lang="fr">Français</option>
+      </select>
+    </label>
+    <h2 id="guide-title" data-i18n="help">How to play</h2>
+    <p data-i18n="guideIntro">You start at the Station. Visit your old home or explore the neighborhood with Noor.</p>
     <ul>
-      <li>Read the current stop’s access rule, then choose what to do next.</li>
-      <li>On the map, the glowing arrow marks your location, solid teal lines show routes you can take, and dashed red lines mark restricted routes.</li>
-      <li>Click an option or press its number. Open <strong>Places and access rules</strong> under the map for a quick reference.</li>
+      <li data-i18n="guideRules">Read the current stop’s access rule, then choose what to do next.</li>
+      <li data-i18n="guideMap">On the map, the glowing arrow marks your location, solid teal lines show routes you can take, and dashed red lines mark restricted routes.</li>
+      <li data-i18n="guideChoices">Click an option or press its number. Open “Places and access rules” under the map for a quick reference.</li>
     </ul>
-    <form method="dialog"><button id="close-guide" class="choice" autofocus>Close</button></form>
+    <form method="dialog"><button id="close-guide" class="choice" autofocus data-i18n="close">Close</button></form>
   </dialog>
   <div class="workspace">
     <section class="map-panel" aria-labelledby="map-title">
-      <div class="map-head"><h2 id="map-title">The neighborhood</h2><span id="map-status"></span></div>
+      <div class="map-head"><h2 id="map-title" data-i18n="map">The neighborhood</h2><span id="map-status"></span></div>
       <div class="map-body"><canvas id="map" width="720" height="530" aria-label="Neighborhood route map" role="img"></canvas></div>
-      <div class="legend"><span><i class="dot current"></i> You</span><span><i class="legend-line route"></i> Open route</span><span><i class="legend-line closed"></i> Restricted</span></div>
-      <details class="place-directory"><summary>Places and access rules</summary><dl id="place-list"></dl></details>
+      <div class="legend"><span><i class="dot current"></i><span data-i18n="you">You</span></span><span><i class="legend-line route"></i><span data-i18n="open">Open route</span></span><span><i class="legend-line closed"></i><span data-i18n="restricted">Restricted</span></span></div>
+      <details class="place-directory"><summary data-i18n="places">Places and access rules</summary><dl id="place-list"></dl></details>
     </section>
     <section class="story stop" aria-labelledby="scene-title">
       <div class="eyebrow" id="position"></div>
@@ -41,12 +64,12 @@
         <p id="navigation"></p>
       </div>
       <p id="narrative"></p>
-      <h3 id="choices-title">What would you like to do?</h3>
+      <h3 id="choices-title" data-i18n="next">What would you like to do?</h3>
       <div id="choices"></div>
     </section>
   </div>
-  <details class="journal"><summary>Walk log <span id="log-count"></span></summary><ol id="log"></ol></details>
+  <details class="journal"><summary><span data-i18n="log">Walk log</span> <span id="log-count"></span></summary><ol id="log"></ol></details>
 </main>
-<footer>RECALCULATING THE WAY HOME <span>DTS305 · FINAL PROJECT</span></footer>
+<footer><span id="footer-title">RECALCULATING THE WAY HOME</span><span data-i18n="course">DTS305 · FINAL PROJECT</span></footer>
 </body>
 </html>

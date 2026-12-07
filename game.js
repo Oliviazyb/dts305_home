@@ -1,6 +1,6 @@
 "use strict";
 
-const scenes = {
+const originalScenes = {
   station: {
     name: "Station", point: [103, 420],
     purpose: "Start your walk to the house you remember as Home.",
@@ -79,7 +79,7 @@ const scenes = {
   },
 };
 
-const places = Object.keys(scenes).filter(id => scenes[id].point);
+const places = Object.keys(originalScenes).filter(id => originalScenes[id].point);
 const streets = [
   ["station", "gate", [[180, 420], [180, 412]]],
   ["station", "market", [[103, 320], [130, 320]]],
@@ -94,21 +94,82 @@ const streets = [
 const map = document.querySelector("#map");
 const context = map.getContext("2d");
 const elements = Object.fromEntries(
-  ["reset", "guide", "help", "map-status", "position", "scene-title", "purpose", "narrative", "rule-label", "navigation", "choices-title", "choices", "place-list", "log-count", "log"]
+  ["reset", "guide", "help", "map-status", "position", "scene-title", "purpose", "narrative", "rule-label", "navigation", "choices-title", "choices", "place-list", "log-count", "log", "footer-title"]
     .map(id => [id, document.getElementById(id)])
 );
 
+const englishUi = {
+  here: "YOU ARE HERE", complete: "WALK COMPLETE",
+  shared: "Shared keys approved", pass: "Visitor pass issued", noPass: "No visitor pass",
+  access: "Access rule", outcome: "Who can enter now", again: "Walk again",
+  logStart: "Your walk begins at the station.",
+  privateLane: "PRIVATE LANE", river: "RIVER", north: "N",
+  mapLocation: (name, rule) => `Neighborhood map. You are at ${name}. ${rule}`,
+};
+const textElements = [...document.querySelectorAll("[data-i18n]")];
+for (const element of textElements) englishUi[element.dataset.i18n] = element.textContent;
+
+const languageSelectors = [...document.querySelectorAll("[data-language]")];
+let ui = englishUi;
+let scenes = originalScenes;
 let walk;
+
+function preferredLanguage() {
+  try {
+    return localStorage.getItem("way-home-language") ?? "en";
+  } catch {
+    return "en";
+  }
+}
+
+function setLanguage(requested) {
+  const language = Object.hasOwn(translations, requested) ? requested : "en";
+  const locale = translations[language];
+  ui = locale?.ui ?? englishUi;
+  scenes = locale ? Object.fromEntries(Object.entries(originalScenes).map(([id, original]) => {
+    const translated = locale.scenes[id];
+    const scene = { ...original, ...translated };
+    if (original.choices) {
+      scene.choices = original.choices.map(([, next, , flag], index) => {
+        const [label, detail] = translated.choices[index];
+        return [label, next, detail, flag];
+      });
+    }
+    return [id, scene];
+  })) : originalScenes;
+
+  document.documentElement.lang = language;
+  const title = `${ui.title} ${ui.subtitle}`;
+  document.title = title;
+  elements["footer-title"].textContent = title.toLocaleUpperCase(language);
+  for (const element of textElements) element.textContent = ui[element.dataset.i18n];
+  for (const selector of languageSelectors) selector.value = language;
+  try {
+    localStorage.setItem("way-home-language", language);
+  } catch {
+    // The active language still works when storage is unavailable.
+  }
+
+  elements["place-list"].replaceChildren(...places.flatMap(id => {
+    const { name, purpose, rule } = scenes[id];
+    const term = document.createElement("dt");
+    const description = document.createElement("dd");
+    term.textContent = name;
+    description.textContent = `${purpose} ${rule}`;
+    return [term, description];
+  }));
+  if (walk) render(false);
+}
 
 function restart(focus = true) {
   walk = { location: "station", stop: "station", log: [], pass: false, shared: false };
   render(focus);
 }
 
-function choose([label, next, , flag]) {
-  const from = scenes[walk.location].name;
+function choose(index) {
+  const [, next, , flag] = scenes[walk.location].choices[index];
   if (flag) walk[flag] = true;
-  walk.log.push(`${from} — ${label}.`);
+  walk.log.push({ from: walk.location, index });
   walk.location = next;
   if (scenes[next].point) walk.stop = next;
   render();
@@ -117,16 +178,16 @@ function choose([label, next, , flag]) {
 function render(focus = true) {
   const scene = scenes[walk.location];
   const ended = !scene.choices;
-  elements.position.textContent = ended ? "WALK COMPLETE" : "YOU ARE HERE";
-  elements["map-status"].textContent = walk.shared ? "Shared keys approved" : walk.pass ? "Visitor pass issued" : "No visitor pass";
+  elements.position.textContent = ended ? ui.complete : ui.here;
+  elements["map-status"].textContent = walk.shared ? ui.shared : walk.pass ? ui.pass : ui.noPass;
   elements["scene-title"].textContent = ended ? scene.title : scene.name;
   elements.purpose.textContent = scene.purpose ?? "";
   elements.purpose.hidden = ended;
   elements.narrative.textContent = scene.story;
-  elements["rule-label"].textContent = ended ? "Who can enter now" : "Access rule";
+  elements["rule-label"].textContent = ended ? ui.outcome : ui.access;
   elements.navigation.textContent = ended ? scene.gps : scene.rule;
   elements["choices-title"].hidden = ended;
-  elements.choices.replaceChildren(...(scene.choices ?? [["Walk again"]]).map((choice, index) => {
+  elements.choices.replaceChildren(...(scene.choices ?? [[ui.again]]).map((choice, index) => {
     const [label, , detail] = choice;
     const button = document.createElement("button");
     const copy = document.createElement("span");
@@ -144,11 +205,13 @@ function render(focus = true) {
     shortcut.textContent = ended ? "↺" : String(index + 1);
     shortcut.setAttribute("aria-hidden", "true");
     button.append(copy, shortcut);
-    button.onclick = scene.choices ? () => choose(choice) : () => restart();
+    button.onclick = scene.choices ? () => choose(index) : () => restart();
     return button;
   }));
   elements["log-count"].textContent = `(${walk.log.length})`;
-  const entries = walk.log.length ? walk.log : ["Your walk begins at the station."];
+  const entries = walk.log.length ? walk.log.map(({ from, index }) =>
+    `${scenes[from].name} — ${scenes[from].choices[index][0]}`
+  ) : [ui.logStart];
   elements.log.replaceChildren(...entries.map(entry => {
     const item = document.createElement("li");
     item.textContent = entry;
@@ -306,16 +369,16 @@ function drawMap(scene) {
   }
   context.font = "bold 13px monospace";
   context.fillStyle = "#714534";
-  context.fillText("PRIVATE LANE", 322, 357);
+  context.fillText(ui.privateLane, 322, 357);
   context.fillStyle = "#45556e";
   context.font = "bold 16px Georgia";
-  context.fillText("N", 671, 33);
+  context.fillText(ui.north, 671, 33);
   drawLine([[677, 43], [677, 67]], 2, "#45556e");
   drawLine([[672, 50], [677, 43], [682, 50]], 2, "#45556e");
   context.save();
   context.translate(675, 235);
   context.rotate(Math.PI / 2);
-  context.fillText("RIVER", 0, 0);
+  context.fillText(ui.river, 0, 0);
   context.restore();
 
   for (const id of places) {
@@ -348,14 +411,14 @@ function drawMap(scene) {
       context.fill();
     }
     context.font = "bold 22px Georgia";
-    const width = context.measureText(name).width;
+    const width = Math.min(context.measureText(name).width, 156);
     const left = x - width / 2;
     context.fillStyle = here ? "#f8dfb9" : "#f7efe3";
     context.fillRect(left - 7, y + 15, width + 14, 28);
     context.fillStyle = "#292b38";
-    context.fillText(name, left, y + 36);
+    context.fillText(name, left, y + 36, width);
   }
-  map.setAttribute("aria-label", `Neighborhood map. You are at ${scenes[walk.stop].name}. ${scene.rule ?? scene.gps}`);
+  map.setAttribute("aria-label", ui.mapLocation(scenes[walk.stop].name, scene.rule ?? scene.gps));
 }
 
 elements.help.onclick = () => elements.guide.showModal();
@@ -364,18 +427,12 @@ elements.reset.onclick = () => restart();
 document.addEventListener("keydown", event => {
   if (elements.guide.open || event.altKey || event.ctrlKey || event.metaKey || event.repeat) return;
   const index = ["1", "2", "3"].indexOf(event.key);
-  const choice = scenes[walk.location].choices?.[index];
-  if (choice) choose(choice);
+  if (scenes[walk.location].choices?.[index]) choose(index);
 });
 
-elements["place-list"].replaceChildren(...places.flatMap(id => {
-  const { name, purpose, rule } = scenes[id];
-  const term = document.createElement("dt");
-  const description = document.createElement("dd");
-  term.textContent = name;
-  description.textContent = `${purpose} ${rule}`;
-  return [term, description];
-}));
-
+for (const selector of languageSelectors) {
+  selector.addEventListener("change", () => setLanguage(selector.value));
+}
+setLanguage(preferredLanguage());
 restart(false);
 elements.guide.showModal();
