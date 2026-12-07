@@ -89,6 +89,7 @@ const originalScenes = {
   },
   spare: {
     title: "You have a borrowed key.",
+    reflection: "Does having a key really make it home?",
     art: "borrowed-key",
     artAlt: "The traveler holds a key inside the courtyard while Noor waves from outside the gate.",
     story: "You return after six and let yourself in. Noor waves from outside. Your neighbor can lend you their key but the residents still control who can have one.",

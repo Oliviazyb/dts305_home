@@ -106,6 +106,7 @@ const translations = {
       },
       spare: {
         title: "你借到了一把钥匙。",
+        reflection: "有钥匙就真的是家吗？",
         artAlt: "主角握着钥匙站在庭院里，努尔隔着大门挥手。",
         story: "六点后你回到庭院，自己开门进去。努尔在外面朝你挥手。邻居可以把钥匙借给你，发钥匙的权力依然掌握在居民手里。",
         gps: "你可以用借来的钥匙在下午六点后进入。努尔只能在公共开放时段进入。",
@@ -222,6 +223,7 @@ const translations = {
       },
       spare: {
         title: "Vous avez emprunté une clé.",
+        reflection: "Suffit-il d’avoir une clé pour être vraiment chez soi ?",
         artAlt: "Le personnage tient une clé à l’intérieur de la cour. Noor lui fait signe depuis l’autre côté de la grille.",
         story: "Vous revenez après 18 h et ouvrez la grille. Noor vous salue depuis l’extérieur. Votre voisin vous prête sa clé, et les résidents gardent le contrôle de sa distribution.",
         gps: "Vous pouvez entrer après 18 h avec la clé empruntée. Noor peut entrer pendant les heures d’ouverture au public.",
