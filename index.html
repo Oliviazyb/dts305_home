@@ -48,6 +48,14 @@
     </ul>
     <form method="dialog"><button id="close-guide" class="choice" autofocus data-i18n="close">Close</button></form>
   </dialog>
+  <dialog id="opening-dialog" class="story opening-dialog" aria-labelledby="opening-thought">
+    <div class="opening-scene" role="img" id="opening-image">
+      <div class="opening-memory" aria-hidden="true"></div>
+      <img class="opening-character" src="assets/apartment-character.png" alt="" aria-hidden="true">
+    </div>
+    <p id="opening-thought" data-i18n="openingThought">“I want to go home.”</p>
+    <form method="dialog"><button class="choice" autofocus data-i18n="openingContinue">Continue</button></form>
+  </dialog>
   <div class="workspace">
     <section class="map-panel" aria-labelledby="map-title">
       <div class="map-head"><h2 id="map-title" data-i18n="map">The neighborhood</h2><span id="map-status"></span></div>
@@ -63,10 +71,6 @@
         <strong id="rule-label"></strong>
         <p id="navigation"></p>
       </div>
-      <figure id="opening-illustration" class="opening-illustration" hidden>
-        <img id="opening-image" src="assets/apartment-memory.jpg" width="1440" height="810" alt="">
-        <figcaption data-i18n="openingThought">“I want to go home.”</figcaption>
-      </figure>
       <p id="narrative"></p>
       <h3 id="choices-title" data-i18n="next">What would you like to do?</h3>
       <div id="choices"></div>

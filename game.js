@@ -110,7 +110,7 @@ const streets = [
 const map = document.querySelector("#map");
 const context = map.getContext("2d");
 const elements = Object.fromEntries(
-  ["reset", "guide", "help", "map-status", "position", "scene-title", "purpose", "narrative", "rule-label", "navigation", "choices-title", "choices", "place-list", "log-count", "log", "footer-title", "opening-illustration", "opening-image"]
+  ["reset", "guide", "help", "map-status", "position", "scene-title", "purpose", "narrative", "rule-label", "navigation", "choices-title", "choices", "place-list", "log-count", "log", "footer-title", "opening-dialog", "opening-image"]
     .map(id => [id, document.getElementById(id)])
 );
 
@@ -130,6 +130,7 @@ const languageSelectors = [...document.querySelectorAll("[data-language]")];
 let ui = englishUi;
 let scenes = originalScenes;
 let walk;
+let pendingOpening = true;
 
 function preferredLanguage() {
   try {
@@ -178,9 +179,10 @@ function setLanguage(requested) {
   if (walk) render(false);
 }
 
-function restart(focus = true) {
+function restart(showOpening = true) {
   walk = { location: "room", stop: "room", log: [], pass: false, shared: false };
-  render(focus);
+  render(false);
+  if (showOpening) elements["opening-dialog"].showModal();
 }
 
 function choose(index) {
@@ -201,8 +203,7 @@ function render(focus = true) {
   elements["scene-title"].textContent = ended ? scene.title : scene.name;
   elements.purpose.textContent = scene.purpose ?? "";
   elements.purpose.hidden = ended;
-  elements["opening-illustration"].hidden = walk.location !== "room";
-  elements["opening-image"].alt = ui.openingAlt;
+  elements["opening-image"].setAttribute("aria-label", ui.openingAlt);
   elements.narrative.textContent = scene.story;
   elements["rule-label"].textContent = ended ? ui.outcome : ui.access;
   elements.navigation.textContent = ended ? scene.gps : scene.rule;
@@ -446,10 +447,18 @@ function drawMap(scene) {
 }
 
 elements.help.onclick = () => elements.guide.showModal();
-elements.guide.addEventListener("close", () => elements.help.focus());
+elements.guide.addEventListener("close", () => {
+  if (pendingOpening) {
+    pendingOpening = false;
+    elements["opening-dialog"].showModal();
+  } else {
+    elements.help.focus();
+  }
+});
+elements["opening-dialog"].addEventListener("close", () => elements["scene-title"].focus());
 elements.reset.onclick = () => restart();
 document.addEventListener("keydown", event => {
-  if (elements.guide.open || event.altKey || event.ctrlKey || event.metaKey || event.repeat) return;
+  if (elements.guide.open || elements["opening-dialog"].open || event.altKey || event.ctrlKey || event.metaKey || event.repeat) return;
   const index = ["1", "2", "3"].indexOf(event.key);
   if (scenes[walk.location].choices?.[index]) choose(index);
 });
