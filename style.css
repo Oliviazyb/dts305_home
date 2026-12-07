@@ -31,7 +31,8 @@ h1, h2 { font: 400 2rem/1.08 var(--serif); }
 .brand > [aria-hidden] { font-size: 1.2rem; color: var(--amber); margin-right: 4px; }
 .mast-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
 .quiet { color: inherit; background: transparent; border: 1px solid #ffffff55; padding: 7px 11px; border-radius: 6px; font-size: .83rem; }
-.language-control { display: inline-flex; align-items: center; gap: 6px; font-size: .83rem; }
+.language-control { position: relative; display: inline-flex; align-items: center; font-size: .83rem; }
+.language-control > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .language-control select { min-height: 36px; padding: 4px; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); color: var(--ink); font: inherit; }
 .language-control select:focus-visible { outline: 3px solid #b96b31; outline-offset: 3px; }
 .guide .language-control { display: flex; justify-content: flex-end; }
