@@ -93,21 +93,25 @@ const translations = {
       },
       returnHome: {
         title: "你把公寓标为了「家」。",
+        artAlt: "主角回到公寓，把钥匙放在一盏暖灯旁。",
         story: "你原本盼着再见到那间厨房、那块蓝瓷砖，还有为你多摆的一副碗筷。你打开地图，把童年的地址改成「旧屋」。回到公寓时，你停了一会儿，才在这个地址上输入「家」。你还是说不清自己属于哪里。只是今晚，你想回到这里。",
         gps: "旧屋的门廊仅接受受邀访客。庭院下午六点前对所有人开放，之后需要钥匙。",
       },
       leave: {
         title: "还没有设定目的地。",
+        artAlt: "主角走进雪夜，前方的人行道分成两条路。",
         story: "你谢过屋主，把手机收进口袋。公寓的钥匙还在。今晚你可以回去，也可以再走一段。这一次，下个路口往哪拐，由你自己决定。",
         gps: "公寓仍可用钥匙进入，旧屋仍需屋主邀请。下一站暂时留空。",
       },
       spare: {
         title: "你借到了一把钥匙。",
+        artAlt: "主角握着钥匙站在庭院里，努尔隔着大门挥手。",
         story: "六点后你回到庭院，自己开门进去。努尔在外面朝你挥手。邻居可以把钥匙借给你，发钥匙的权力依然掌握在居民手里。",
         gps: "你可以用借来的钥匙在下午六点后进入。努尔只能在公共开放时段进入。",
       },
       shared: {
         title: "你和努尔都有了钥匙。",
+        artAlt: "庭院的门敞开着。邻居们在摆桌子，努尔递给主角一把钥匙。",
         story: "邻居们投票决定试行一个月。努尔报名负责周五关门，并递给你第二把钥匙。手机上旧地址还标着星，你在它旁边加上了庭院。",
         gps: "试行一个月。你和努尔在下午六点后都能进入。邻居们届时会一起重新讨论规则。",
       },
@@ -204,21 +208,25 @@ const translations = {
       },
       returnHome: {
         title: "Vous marquez votre appartement « Chez moi ».",
+        artAlt: "De retour à l’appartement, le personnage pose sa clé près d’une lampe à la lumière chaude.",
         story: "Vous espériez retrouver la cuisine, le carreau bleu et un couvert déjà mis pour vous. Sur la carte, vous renommez l’adresse « Ancienne maison ». De retour à votre appartement, vous hésitez un instant avant d’écrire « Chez moi ». Vous ne savez toujours pas où vous vous sentez à votre place. Mais ce soir, c’est ici que vous avez envie de rentrer.",
         gps: "Le perron de l’Ancienne maison se visite sur invitation. La Cour commune est ouverte à tous jusqu’à 18 h. Après, il faut une clé.",
       },
       leave: {
         title: "Aucune destination définie.",
+        artAlt: "Le personnage marche dans la neige. Deux chemins s’ouvrent devant lui.",
         story: "Vous la remerciez pour le thé et glissez votre téléphone dans votre poche. Vous avez toujours la clé de votre appartement. Vous pourriez y rentrer ce soir. Vous pourriez aussi marcher encore un peu. Pour une fois, c’est à vous de décider où tourner.",
         gps: "Vous avez toujours accès à votre appartement. L’Ancienne maison reste accessible sur invitation. Vous laissez la prochaine destination vide.",
       },
       spare: {
         title: "Vous avez emprunté une clé.",
+        artAlt: "Le personnage tient une clé à l’intérieur de la cour. Noor lui fait signe depuis l’autre côté de la grille.",
         story: "Vous revenez après 18 h et ouvrez la grille. Noor vous salue depuis l’extérieur. Votre voisin vous prête sa clé, et les résidents gardent le contrôle de sa distribution.",
         gps: "Vous pouvez entrer après 18 h avec la clé empruntée. Noor peut entrer pendant les heures d’ouverture au public.",
       },
       shared: {
         title: "Vous et Noor partagez l’accès.",
+        artAlt: "La grille est ouverte. Noor tend une clé au personnage pendant que les voisins préparent la table.",
         story: "Les voisins votent pour un mois d’essai. Noor s’inscrit pour fermer le vendredi et vous tend une deuxième clé. Sur votre téléphone, l’ancienne adresse a toujours son étoile. Vous ajoutez la cour à côté.",
         gps: "Pendant un mois, Noor et vous pourrez entrer après 18 h. Les voisins réexamineront ensuite les règles ensemble.",
       },

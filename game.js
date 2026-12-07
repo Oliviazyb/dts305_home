@@ -74,21 +74,29 @@ const originalScenes = {
   },
   returnHome: {
     title: "You mark your apartment as Home.",
+    art: "apartment",
+    artAlt: "Back in the apartment, the traveler puts their key down beside a warm lamp.",
     story: "You were hoping for that kitchen, the blue tile, and a place already set for you. You open the map and rename the address Old House. When you get to your apartment, you pause before typing Home. You still can’t say where you belong. Tonight, though, this is where you want to go.",
     gps: "You can visit the Old House by invitation. Anyone can use the Courtyard before 6 p.m. Only key holders can enter after that.",
   },
   leave: {
     title: "No destination set.",
+    art: "no-destination",
+    artAlt: "The traveler walks into the snowy evening, with two paths ahead.",
     story: "You thank her for the tea and slip your phone into your pocket. You still have the key to your apartment. You could go back tonight. You could walk a little farther. For once, the next turn is yours to choose.",
     gps: "Your apartment key still works. The Old House is open by invitation. You leave the next destination blank.",
   },
   spare: {
     title: "You have a borrowed key.",
+    art: "borrowed-key",
+    artAlt: "The traveler holds a key inside the courtyard while Noor waves from outside the gate.",
     story: "You return after six and let yourself in. Noor waves from outside. Your neighbor can lend you their key but the residents still control who can have one.",
     gps: "You can enter after 6 p.m. with the borrowed key. Noor can enter during public hours.",
   },
   shared: {
     title: "You and Noor share access.",
+    art: "shared-keys",
+    artAlt: "Noor offers the traveler a key as neighbors set a table inside the open courtyard.",
     story: "The neighbors vote to try the proposal for a month. Noor puts her name down for Friday closings and hands you a second key. On your phone, the old address is still starred. You add the courtyard beside it.",
     gps: "You and Noor can enter after 6 p.m. for one month. The neighbors will review the rules together.",
   },
@@ -110,7 +118,7 @@ const streets = [
 const map = document.querySelector("#map");
 const context = map.getContext("2d");
 const elements = Object.fromEntries(
-  ["reset", "guide", "help", "map-status", "position", "scene-title", "purpose", "narrative", "rule-label", "navigation", "choices-title", "choices", "place-list", "log-count", "log", "footer-title", "opening-dialog", "opening-image", "apartment-illustration", "apartment-image"]
+  ["reset", "guide", "help", "map-status", "position", "scene-title", "purpose", "narrative", "rule-label", "navigation", "choices-title", "choices", "place-list", "log-count", "log", "footer-title", "opening-dialog", "opening-image", "apartment-illustration", "apartment-image", "ending-dialog", "ending-title", "ending-image", "ending-story"]
     .map(id => [id, document.getElementById(id)])
 );
 
@@ -190,9 +198,17 @@ function choose(index) {
   if (flag) walk[flag] = true;
   walk.log.push({ from: walk.location, index });
   walk.location = next;
-  if (scenes[next].point) walk.stop = next;
+  const scene = scenes[next];
+  if (scene.point) walk.stop = next;
   else if (next === "returnHome") walk.stop = "room";
-  render();
+  render(Boolean(scene.choices));
+  if (!scene.choices) {
+    elements["ending-title"].textContent = scene.title;
+    elements["ending-image"].alt = scene.artAlt;
+    elements["ending-image"].src = `assets/ending-${scene.art}.jpg`;
+    elements["ending-story"].textContent = scene.story;
+    elements["ending-dialog"].showModal();
+  }
 }
 
 function render(focus = true) {
@@ -458,9 +474,10 @@ elements.guide.addEventListener("close", () => {
   }
 });
 elements["opening-dialog"].addEventListener("close", () => elements["scene-title"].focus());
+elements["ending-dialog"].addEventListener("close", () => elements["scene-title"].focus());
 elements.reset.onclick = () => restart();
 document.addEventListener("keydown", event => {
-  if (elements.guide.open || elements["opening-dialog"].open || event.altKey || event.ctrlKey || event.metaKey || event.repeat) return;
+  if (elements.guide.open || elements["opening-dialog"].open || elements["ending-dialog"].open || event.altKey || event.ctrlKey || event.metaKey || event.repeat) return;
   const index = ["1", "2", "3"].indexOf(event.key);
   if (scenes[walk.location].choices?.[index]) choose(index);
 });
