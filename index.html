@@ -9,12 +9,12 @@
 <script src="game.js" defer></script>
 </head>
 <body>
-<header class="mast"><span class="brand"><span aria-hidden="true">↳</span> WAY HOME</span><button id="reset" class="quiet" type="button" hidden>Restart walk ↺</button></header>
+<header class="mast"><span class="brand"><span aria-hidden="true">↳</span> WAY HOME</span><div class="mast-actions"><button id="help" class="quiet" type="button" aria-haspopup="dialog">How to play</button><button id="reset" class="quiet" type="button">Restart walk ↺</button></div></header>
 <main>
   <div class="eyebrow">AN INTERACTIVE WALK</div>
   <h1>Recalculating<br><em>the Way Home</em></h1>
   <p class="intro">You remember the address. The city remembers a different set of rules.</p>
-  <section id="guide" class="story guide" aria-labelledby="guide-title">
+  <dialog id="guide" class="story guide" aria-labelledby="guide-title">
     <h2 id="guide-title">How to play</h2>
     <p>Start at the station and follow your GPS toward the address you remember as Home.</p>
     <ul>
@@ -22,25 +22,23 @@
       <li>On the map, the orange dot marks your location, green lines show open routes, and dashed lines mark restrictions.</li>
       <li>Read the GPS after each decision. Pay attention to who can enter and who can stay.</li>
     </ul>
-    <button id="start" class="choice" type="button">Begin the walk <span aria-hidden="true">→</span></button>
-  </section>
-  <div id="walk" hidden>
-    <div class="workspace">
-      <section class="map-panel" aria-labelledby="map-title">
-        <div class="map-head"><h2 id="map-title">The neighborhood</h2><span id="map-status"></span></div>
-        <div class="map-body"><canvas id="map" width="720" height="530" aria-label="Neighborhood route map" role="img"></canvas></div>
-        <div class="legend"><span><i class="dot current"></i> You</span><span><i class="dot route"></i> Open route</span><span><i class="dot closed"></i> Restricted</span></div>
-      </section>
-      <section class="story" aria-labelledby="scene-title">
-        <div class="eyebrow" id="position"></div>
-        <h2 id="scene-title" tabindex="-1"></h2>
-        <p id="narrative"></p>
-        <p id="navigation" role="status"></p>
-        <div id="choices"></div>
-      </section>
-    </div>
-    <details class="journal"><summary>Walk log <span id="log-count"></span></summary><ol id="log"></ol></details>
+    <form method="dialog"><button id="close-guide" class="choice" autofocus>Close guide <span aria-hidden="true">×</span></button></form>
+  </dialog>
+  <div class="workspace">
+    <section class="map-panel" aria-labelledby="map-title">
+      <div class="map-head"><h2 id="map-title">The neighborhood</h2><span id="map-status"></span></div>
+      <div class="map-body"><canvas id="map" width="720" height="530" aria-label="Neighborhood route map" role="img"></canvas></div>
+      <div class="legend"><span><i class="dot current"></i> You</span><span><i class="dot route"></i> Open route</span><span><i class="dot closed"></i> Restricted</span></div>
+    </section>
+    <section class="story" aria-labelledby="scene-title">
+      <div class="eyebrow" id="position"></div>
+      <h2 id="scene-title" tabindex="-1"></h2>
+      <p id="narrative"></p>
+      <p id="navigation" role="status"></p>
+      <div id="choices"></div>
+    </section>
   </div>
+  <details class="journal"><summary>Walk log <span id="log-count"></span></summary><ol id="log"></ol></details>
 </main>
 <footer>RECALCULATING THE WAY HOME <span>DTS305 · FINAL PROJECT</span></footer>
 </body>

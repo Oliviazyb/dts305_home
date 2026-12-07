@@ -29,7 +29,9 @@ canvas{display:block;width:100%;height:auto}
 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:3px}
 .current{background:var(--orange)}.route{background:var(--green)}.closed{border:1px dashed var(--orange)}
 .story{padding:25px}
-.guide{max-width:650px}
+.mast-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}
+.guide{width:min(550px,calc(100% - 32px));max-height:calc(100% - 32px);overflow:auto;color:var(--ink)}
+.guide::backdrop{background:rgb(36 42 36 / 55%)}
 .guide ul{padding-left:22px;color:var(--muted)}
 .guide li+li{margin-top:6px}
 .guide .choice{background:var(--green);border-color:var(--green);color:white}

@@ -69,7 +69,7 @@ const streets = [
 const map = document.querySelector("#map");
 const context = map.getContext("2d");
 const elements = Object.fromEntries(
-  ["reset", "guide", "start", "walk", "map-status", "position", "scene-title", "narrative", "navigation", "choices", "log-count", "log"]
+  ["reset", "guide", "help", "map-status", "position", "scene-title", "narrative", "navigation", "choices", "log-count", "log"]
     .map(id => [id, document.getElementById(id)])
 );
 
@@ -186,16 +186,15 @@ function drawMap(scene) {
   map.setAttribute("aria-label", `Neighborhood map. You are at ${scene.name}. ${scene.gps}`);
 }
 
-elements.start.onclick = () => {
-  elements.guide.hidden = true;
-  elements.walk.hidden = false;
-  elements.reset.hidden = false;
-  restart();
-};
+elements.help.onclick = () => elements.guide.showModal();
+elements.guide.addEventListener("close", () => elements.help.focus());
 elements.reset.onclick = () => restart();
 document.addEventListener("keydown", event => {
-  if (elements.walk.hidden || event.altKey || event.ctrlKey || event.metaKey || event.repeat) return;
+  if (elements.guide.open || event.altKey || event.ctrlKey || event.metaKey || event.repeat) return;
   const index = ["1", "2", "3"].indexOf(event.key);
   const choice = scenes[walk.location].choices?.[index];
   if (choice) choose(choice);
 });
+
+restart();
+elements.guide.showModal();
