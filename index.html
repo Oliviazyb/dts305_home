@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#eee9dc">
+<title>Recalculating the Way Home</title>
+<link rel="stylesheet" href="style.css">
+<script src="game.js" defer></script>
+</head>
+<body>
+<header class="mast"><span class="brand"><span aria-hidden="true">↳</span> WAY HOME</span><button id="reset" class="quiet" type="button">Restart walk ↺</button></header>
+<main>
+  <div class="eyebrow">AN INTERACTIVE WALK</div>
+  <h1>Recalculating<br><em>the Way Home</em></h1>
+  <p class="intro">You remember the address. The city remembers a different set of rules.</p>
+  <div class="workspace">
+    <section class="map-panel" aria-labelledby="map-title">
+      <div class="map-head"><h2 id="map-title">The neighborhood</h2><span id="map-status"></span></div>
+      <div class="map-body"><canvas id="map" width="720" height="530" aria-label="Neighborhood route map" role="img"></canvas></div>
+      <div class="legend"><span><i class="dot current"></i> You</span><span><i class="dot route"></i> Open route</span><span><i class="dot closed"></i> Restricted</span></div>
+    </section>
+    <section class="story" aria-labelledby="scene-title">
+      <div class="eyebrow" id="position"></div>
+      <h2 id="scene-title" tabindex="-1"></h2>
+      <p id="narrative"></p>
+      <p id="navigation" role="status"></p>
+      <div id="choices"></div>
+    </section>
+  </div>
+  <details class="journal"><summary>Walk log <span id="log-count"></span></summary><ol id="log"></ol></details>
+</main>
+<footer>RECALCULATING THE WAY HOME <span>DTS305 · FINAL PROJECT</span></footer>
+</body>
+</html>
