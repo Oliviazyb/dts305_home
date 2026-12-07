@@ -86,6 +86,9 @@ canvas { display: block; width: 100%; height: auto; }
   box-shadow: 0 18px 56px #10142180;
 }
 .opening-dialog::backdrop { background: #141928ce; }
+.apartment-illustration { margin: 0 0 14px; overflow: hidden; border: 1px solid var(--line); border-radius: 8px; background: #f0e0c9; }
+.apartment-illustration img { display: block; width: 100%; height: auto; }
+.apartment-illustration figcaption { padding: 7px 12px 9px; color: #51371f; font: italic 1.2rem/1.35 var(--serif); text-align: center; }
 .opening-scene {
   position: relative;
   isolation: isolate;

@@ -110,7 +110,7 @@ const streets = [
 const map = document.querySelector("#map");
 const context = map.getContext("2d");
 const elements = Object.fromEntries(
-  ["reset", "guide", "help", "map-status", "position", "scene-title", "purpose", "narrative", "rule-label", "navigation", "choices-title", "choices", "place-list", "log-count", "log", "footer-title", "opening-dialog", "opening-image"]
+  ["reset", "guide", "help", "map-status", "position", "scene-title", "purpose", "narrative", "rule-label", "navigation", "choices-title", "choices", "place-list", "log-count", "log", "footer-title", "opening-dialog", "opening-image", "apartment-illustration", "apartment-image"]
     .map(id => [id, document.getElementById(id)])
 );
 
@@ -204,6 +204,8 @@ function render(focus = true) {
   elements.purpose.textContent = scene.purpose ?? "";
   elements.purpose.hidden = ended;
   elements["opening-image"].setAttribute("aria-label", ui.openingAlt);
+  elements["apartment-illustration"].hidden = walk.location !== "room";
+  elements["apartment-image"].alt = ui.openingAlt;
   elements.narrative.textContent = scene.story;
   elements["rule-label"].textContent = ended ? ui.outcome : ui.access;
   elements.navigation.textContent = ended ? scene.gps : scene.rule;
