@@ -110,7 +110,7 @@ const streets = [
 const map = document.querySelector("#map");
 const context = map.getContext("2d");
 const elements = Object.fromEntries(
-  ["reset", "guide", "help", "map-status", "position", "scene-title", "purpose", "narrative", "rule-label", "navigation", "choices-title", "choices", "place-list", "log-count", "log", "footer-title", "opening-dialog", "opening-image", "opening-messages", "opening-thought", "opening-next", "opening-continue", "apartment-illustration", "apartment-image"]
+  ["reset", "guide", "help", "map-status", "position", "scene-title", "purpose", "narrative", "rule-label", "navigation", "choices-title", "choices", "place-list", "log-count", "log", "footer-title", "opening-dialog", "opening-image", "opening-dialogue", "opening-thought", "opening-next", "opening-continue", "apartment-illustration", "apartment-image"]
     .map(id => [id, document.getElementById(id)])
 );
 
@@ -120,7 +120,8 @@ const englishUi = {
   access: "Access rule", outcome: "Who can enter now", again: "Walk again",
   logStart: "Your walk begins at your apartment.",
   openingAlt: "A person holds their apartment key and pictures a warm kitchen with an extra bowl set out.",
-  openingPresentAlt: "A person sits in their apartment and looks at the key in their hand.",
+  openingDialogueTitle: "At the apartment door",
+  openingPresentAlt: "On the left, the main character holds their apartment key. On the right, a neighbor stands in the doorway.",
   privateLane: "PRIVATE LANE", river: "RIVER", north: "N",
   mapLocation: (name, rule) => `Neighborhood map. You are at ${name}. ${rule}`,
 };
@@ -182,10 +183,10 @@ function setLanguage(requested) {
 
 function setOpeningStage(showMemory) {
   const dialog = elements["opening-dialog"];
-  dialog.dataset.stage = showMemory ? "memory" : "messages";
-  dialog.setAttribute("aria-labelledby", showMemory ? "opening-thought" : "opening-message-title");
+  dialog.dataset.stage = showMemory ? "memory" : "dialogue";
+  dialog.setAttribute("aria-label", showMemory ? ui.openingThought : ui.openingDialogueTitle);
   elements["opening-image"].setAttribute("aria-label", showMemory ? ui.openingAlt : ui.openingPresentAlt);
-  elements["opening-messages"].hidden = showMemory;
+  elements["opening-dialogue"].hidden = showMemory;
   elements["opening-next"].hidden = showMemory;
   elements["opening-thought"].hidden = !showMemory;
   elements["opening-continue"].hidden = !showMemory;

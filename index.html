@@ -48,15 +48,17 @@
     </ul>
     <form method="dialog"><button id="close-guide" class="choice" autofocus data-i18n="close">Close</button></form>
   </dialog>
-  <dialog id="opening-dialog" class="story opening-dialog" aria-labelledby="opening-message-title">
-    <div class="opening-scene" role="img" id="opening-image">
-      <div class="opening-memory" aria-hidden="true"></div>
-      <img class="opening-character" src="assets/apartment-character.png" alt="" aria-hidden="true">
-    </div>
-    <div id="opening-messages" class="opening-messages">
-      <p id="opening-message-title" data-i18n="openingMessageTitle">Your phone lights up</p>
-      <p class="phone-message" data-i18n="openingIncoming">Home yet?</p>
-      <p class="phone-message reply" data-i18n="openingReply">I’m home.</p>
+  <dialog id="opening-dialog" class="story opening-dialog" aria-label="At the apartment door">
+    <div class="opening-scene">
+      <div class="opening-art" role="img" id="opening-image">
+        <div class="opening-memory" aria-hidden="true"></div>
+        <img class="opening-character" src="assets/apartment-character.png" alt="">
+        <img class="opening-neighbor" src="assets/apartment-neighbor.png" alt="">
+      </div>
+      <div id="opening-dialogue" class="opening-dialogue">
+        <p class="speech-bubble neighbor-bubble" data-i18n="openingIncoming">Just got home?</p>
+        <p class="speech-bubble reply-bubble" data-i18n="openingReply">Yeah, I’m home.</p>
+      </div>
     </div>
     <p id="opening-thought" data-i18n="openingThought" hidden>“I want to go home, back to when it all felt right.”</p>
     <form method="dialog">
