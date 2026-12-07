@@ -110,7 +110,7 @@ const streets = [
 const map = document.querySelector("#map");
 const context = map.getContext("2d");
 const elements = Object.fromEntries(
-  ["reset", "guide", "help", "map-status", "position", "scene-title", "purpose", "narrative", "rule-label", "navigation", "choices-title", "choices", "place-list", "log-count", "log", "footer-title", "opening-dialog", "opening-image", "apartment-illustration", "apartment-image"]
+  ["reset", "guide", "help", "map-status", "position", "scene-title", "purpose", "narrative", "rule-label", "navigation", "choices-title", "choices", "place-list", "log-count", "log", "footer-title", "opening-dialog", "opening-image", "opening-messages", "opening-thought", "opening-next", "opening-continue", "apartment-illustration", "apartment-image"]
     .map(id => [id, document.getElementById(id)])
 );
 
@@ -120,6 +120,7 @@ const englishUi = {
   access: "Access rule", outcome: "Who can enter now", again: "Walk again",
   logStart: "Your walk begins at your apartment.",
   openingAlt: "A person holds their apartment key and pictures a warm kitchen with an extra bowl set out.",
+  openingPresentAlt: "A person sits in their apartment and looks at the key in their hand.",
   privateLane: "PRIVATE LANE", river: "RIVER", north: "N",
   mapLocation: (name, rule) => `Neighborhood map. You are at ${name}. ${rule}`,
 };
@@ -179,10 +180,26 @@ function setLanguage(requested) {
   if (walk) render(false);
 }
 
+function setOpeningStage(showMemory) {
+  const dialog = elements["opening-dialog"];
+  dialog.dataset.stage = showMemory ? "memory" : "messages";
+  dialog.setAttribute("aria-labelledby", showMemory ? "opening-thought" : "opening-message-title");
+  elements["opening-image"].setAttribute("aria-label", showMemory ? ui.openingAlt : ui.openingPresentAlt);
+  elements["opening-messages"].hidden = showMemory;
+  elements["opening-next"].hidden = showMemory;
+  elements["opening-thought"].hidden = !showMemory;
+  elements["opening-continue"].hidden = !showMemory;
+}
+
+function openApartmentScene() {
+  setOpeningStage(false);
+  elements["opening-dialog"].showModal();
+}
+
 function restart(showOpening = true) {
   walk = { location: "room", stop: "room", log: [], pass: false, shared: false };
   render(false);
-  if (showOpening) elements["opening-dialog"].showModal();
+  if (showOpening) openApartmentScene();
 }
 
 function choose(index) {
@@ -203,7 +220,6 @@ function render(focus = true) {
   elements["scene-title"].textContent = ended ? scene.title : scene.name;
   elements.purpose.textContent = scene.purpose ?? "";
   elements.purpose.hidden = ended;
-  elements["opening-image"].setAttribute("aria-label", ui.openingAlt);
   elements["apartment-illustration"].hidden = walk.location !== "room";
   elements["apartment-image"].alt = ui.openingAlt;
   elements.narrative.textContent = scene.story;
@@ -452,12 +468,16 @@ elements.help.onclick = () => elements.guide.showModal();
 elements.guide.addEventListener("close", () => {
   if (pendingOpening) {
     pendingOpening = false;
-    elements["opening-dialog"].showModal();
+    openApartmentScene();
   } else {
     elements.help.focus();
   }
 });
 elements["opening-dialog"].addEventListener("close", () => elements["scene-title"].focus());
+elements["opening-next"].onclick = () => {
+  setOpeningStage(true);
+  elements["opening-continue"].focus();
+};
 elements.reset.onclick = () => restart();
 document.addEventListener("keydown", event => {
   if (elements.guide.open || elements["opening-dialog"].open || event.altKey || event.ctrlKey || event.metaKey || event.repeat) return;
