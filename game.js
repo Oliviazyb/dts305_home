@@ -100,9 +100,9 @@ const elements = Object.fromEntries(
 
 let walk;
 
-function restart() {
+function restart(focus = true) {
   walk = { location: "station", stop: "station", log: [], pass: false, shared: false };
-  render();
+  render(focus);
 }
 
 function choose([label, next, , flag]) {
@@ -114,7 +114,7 @@ function choose([label, next, , flag]) {
   render();
 }
 
-function render() {
+function render(focus = true) {
   const scene = scenes[walk.location];
   const ended = !scene.choices;
   elements.position.textContent = ended ? "WALK COMPLETE" : "YOU ARE HERE";
@@ -155,7 +155,7 @@ function render() {
     return item;
   }));
   drawMap(scene);
-  elements["scene-title"].focus();
+  if (focus) elements["scene-title"].focus();
 }
 
 function drawLine(points, width, color, dash = []) {
@@ -173,16 +173,89 @@ function drawLine(points, width, color, dash = []) {
   context.setLineDash([]);
 }
 
-function drawMap(scene) {
-  if (!context) return;
-  context.clearRect(0, 0, map.width, map.height);
-  drawLine([[642, -10], [625, 110], [657, 234], [628, 365], [682, 545]], 87, "#b9cbc3");
-  context.fillStyle = "#d6d2bd";
-  for (let x = 33; x < 600; x += 54) {
-    for (let y = 31; y < 510; y += 49) {
-      context.fillRect(x, y, 42, 37);
+function drawWinterMapBase() {
+  context.fillStyle = "#e8decd";
+  context.fillRect(0, 0, map.width, map.height);
+
+  // Repeatable grain keeps the paper from flickering each time the route changes.
+  for (let i = 0; i < 8500; i++) {
+    const x = (i * 89.37 + Math.sin(i) * 61) % map.width;
+    const y = (i * 131.93) % map.height;
+    context.fillStyle = i % 3 === 0 ? "#67574219" : "#fffaf753";
+    context.fillRect(x, y, i % 3 + 1, 1);
+  }
+
+  const river = [[645, -12], [630, 55], [639, 118], [660, 181], [655, 240], [626, 310], [637, 364], [665, 418], [679, 475], [695, 543]];
+  drawLine(river, 78, "#f7eee1");
+  drawLine(river, 65, "#a4b6c1");
+  drawLine(river.map(([x, y]) => [x + 13, y]), 2, "#dce1dc");
+
+  context.fillStyle = "#a79a871f";
+  for (let row = 0; row < 7; row++) {
+    for (let column = 0; column < 9; column++) {
+      const x = 25 + column * 65 + (row % 2) * 10;
+      const y = 29 + row * 67;
+      const width = 21 + (row + column * 13) % 23;
+      context.fillRect(x, y, width, 23);
+      context.fillRect(x + 4, y + 29, width - 3, 9);
     }
   }
+
+  for (const [left, top] of [[26, 62], [235, 22], [575, 264], [40, 447], [566, 450]]) {
+    for (let i = 0; i < 9; i++) {
+      const x = left + (i * 17) % 48;
+      const y = top + (i * 11) % 41;
+      context.beginPath();
+      context.moveTo(x, y - 7);
+      context.lineTo(x - 4, y + 4);
+      context.lineTo(x + 4, y + 4);
+      context.closePath();
+      context.fillStyle = i % 2 ? "#708078a0" : "#536d66ab";
+      context.fill();
+    }
+  }
+}
+
+function drawLandmark(id, x, y) {
+  context.save();
+  context.translate(x, y - 32);
+  context.fillStyle = "#f1e5ce";
+  context.strokeStyle = "#695f64";
+  context.lineWidth = 2;
+
+  if (id === "gate") {
+    for (const post of [-10, 7]) {
+      context.fillRect(post, -10, 4, 20);
+      context.strokeRect(post, -10, 4, 20);
+    }
+    drawLine([[-6, 5], [-6, -3], [0, -6], [7, -3], [7, 5]], 2, "#695f64");
+  } else if (id === "yard") {
+    context.fillStyle = "#aa6a44";
+    context.fillRect(-12, 0, 24, 4);
+    drawLine([[-8, 4], [-9, 11]], 2, "#695f64");
+    drawLine([[8, 4], [9, 11]], 2, "#695f64");
+    context.fillStyle = "#e6ad68";
+    context.fillRect(-3, -7, 6, 7);
+  } else {
+    context.fillRect(-12, -4, 24, 14);
+    context.strokeRect(-12, -4, 24, 14);
+    context.beginPath();
+    context.moveTo(-15, -4);
+    context.lineTo(0, id === "porch" ? -16 : -12);
+    context.lineTo(15, -4);
+    context.closePath();
+    context.fillStyle = id === "market" ? "#a05c45" : "#586178";
+    context.fill();
+    context.fillStyle = "#e9ab58";
+    context.fillRect(-8, 0, 5, 6);
+    context.fillRect(3, 0, 5, 6);
+  }
+  context.restore();
+}
+
+function drawMap(scene) {
+  if (!context) return;
+  drawWinterMapBase();
   const open = new Set(scene.choices?.map(([, target]) => target));
   const routes = streets.map(([from, to, bends]) => ({
     points: [scenes[from].point, ...bends, scenes[to].point],
@@ -190,16 +263,20 @@ function drawMap(scene) {
     restricted: (from === "gate" && to === "porch") || (from === "office" && to === "porch" && !walk.pass),
   }));
   for (const { points, active, restricted } of routes) {
-    drawLine(points, 15, "#fbf7ea");
-    drawLine(points, 3, restricted ? "#a33d26" : "#a7a593", restricted ? [5, 7] : []);
-    if (active && !restricted) drawLine(points, 6, "#315744");
+    drawLine(points, 15, "#f9f0e3");
+    drawLine(points, 3, restricted ? "#794858" : "#aca392", restricted ? [5, 7] : []);
+    if (active && !restricted) drawLine(points, 6, "#345662");
   }
-  drawLine([[319, 128], [440, 128], [440, 384], [319, 384]], 3, "#a33d26", [5, 6]);
-  if (walk.shared) drawLine([scenes.market.point, ...streets[6][2], scenes.yard.point], 6, "#315744");
+  drawLine([[319, 128], [440, 128], [440, 384], [319, 384]], 2, "#794858", [5, 6]);
+  if (walk.shared) drawLine([scenes.market.point, ...streets[6][2], scenes.yard.point], 6, "#345662");
   context.font = "bold 13px monospace";
   context.fillStyle = "#714534";
   context.fillText("PRIVATE LANE", 322, 357);
-  context.fillStyle = "#456a60";
+  context.fillStyle = "#45556e";
+  context.font = "bold 16px Georgia";
+  context.fillText("N", 671, 33);
+  drawLine([[677, 43], [677, 67]], 2, "#45556e");
+  drawLine([[672, 50], [677, 43], [682, 50]], 2, "#45556e");
   context.save();
   context.translate(675, 235);
   context.rotate(Math.PI / 2);
@@ -209,19 +286,28 @@ function drawMap(scene) {
   for (const id of places) {
     const { point: [x, y], name } = scenes[id];
     const here = id === walk.stop;
+    drawLandmark(id, x, y);
+    if (here) {
+      const glow = context.createRadialGradient(x, y, 6, x, y, 28);
+      glow.addColorStop(0, "#edb66cda");
+      glow.addColorStop(1, "#edb66c00");
+      context.fillStyle = glow;
+      context.fillRect(x - 28, y - 28, 56, 56);
+    }
     context.beginPath();
-    context.arc(x, y, here ? 12 : 8, 0, Math.PI * 2);
-    context.fillStyle = here ? "#a33d26" : "#315744";
+    context.arc(x, y, here ? 12 : 7, 0, Math.PI * 2);
+    context.fillStyle = here ? "#a95126" : "#5b6474";
     context.fill();
     context.lineWidth = 3;
     context.strokeStyle = "#fcf8ed";
     context.stroke();
-    context.font = "bold 18px system-ui";
+    context.font = "bold 22px Georgia";
     const width = context.measureText(name).width;
-    context.fillStyle = "#fcf8ed";
-    context.fillRect(x - 7, y + 15, width + 14, 26);
-    context.fillStyle = "#242a24";
-    context.fillText(name, x, y + 34);
+    const left = x - width / 2;
+    context.fillStyle = here ? "#f8dfb9" : "#f7efe3";
+    context.fillRect(left - 7, y + 15, width + 14, 28);
+    context.fillStyle = "#292b38";
+    context.fillText(name, left, y + 36);
   }
   map.setAttribute("aria-label", `Neighborhood map. You are at ${scenes[walk.stop].name}. ${scene.rule ?? scene.gps}`);
 }
@@ -245,5 +331,5 @@ elements["place-list"].replaceChildren(...places.flatMap(id => {
   return [term, description];
 }));
 
-restart();
+restart(false);
 elements.guide.showModal();

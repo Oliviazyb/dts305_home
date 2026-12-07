@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#eee9dc">
+<meta name="theme-color" content="#202839">
 <title>Recalculating the Way Home</title>
 <link rel="stylesheet" href="style.css">
 <script src="game.js" defer></script>
@@ -11,15 +11,16 @@
 <body>
 <header class="mast"><span class="brand"><span aria-hidden="true">↳</span> WAY HOME</span><div class="mast-actions"><button id="help" class="quiet" type="button" aria-haspopup="dialog">How to play</button><button id="reset" class="quiet" type="button">Restart walk ↺</button></div></header>
 <main>
-  <div class="eyebrow">AN INTERACTIVE WALK</div>
-  <h1>Recalculating<br><em>the Way Home</em></h1>
-  <p class="intro">You remember the address. The city remembers a different set of rules.</p>
+  <section class="hero" aria-labelledby="game-title">
+    <h1 id="game-title">Recalculating<br><em>the Way Home</em></h1>
+    <p class="intro">You remember the address. The city remembers a different set of rules.</p>
+  </section>
   <dialog id="guide" class="story guide" aria-labelledby="guide-title">
     <h2 id="guide-title">How to play</h2>
     <p>You start at the Station. Visit your old home or explore the neighborhood with Noor.</p>
     <ul>
       <li>Read the current stop’s access rule, then choose what to do next.</li>
-      <li>On the map, the orange dot marks your location, green lines show open routes, and dashed lines mark restrictions.</li>
+      <li>On the map, the orange dot marks your location, solid blue lines show open routes, and dashed lines mark restrictions.</li>
       <li>Click an option or press its number. Open <strong>Places and access rules</strong> under the map for a quick reference.</li>
     </ul>
     <form method="dialog"><button id="close-guide" class="choice" autofocus>Close</button></form>
@@ -28,10 +29,10 @@
     <section class="map-panel" aria-labelledby="map-title">
       <div class="map-head"><h2 id="map-title">The neighborhood</h2><span id="map-status"></span></div>
       <div class="map-body"><canvas id="map" width="720" height="530" aria-label="Neighborhood route map" role="img"></canvas></div>
-      <div class="legend"><span><i class="dot current"></i> You</span><span><i class="dot route"></i> Open route</span><span><i class="dot closed"></i> Restricted</span></div>
+      <div class="legend"><span><i class="dot current"></i> You</span><span><i class="legend-line route"></i> Open route</span><span><i class="legend-line closed"></i> Restricted</span></div>
       <details class="place-directory"><summary>Places and access rules</summary><dl id="place-list"></dl></details>
     </section>
-    <section class="story" aria-labelledby="scene-title">
+    <section class="story stop" aria-labelledby="scene-title">
       <div class="eyebrow" id="position"></div>
       <h2 id="scene-title" tabindex="-1"></h2>
       <p id="purpose"></p>
