@@ -5,7 +5,7 @@ const originalScenes = {
     name: "Your Apartment", point: [54, 318],
     purpose: "This is where you live now.\nSet out from here to find the home you remember.",
     rule: "You have a key to this apartment. You can come and go.",
-    story: "You turn your key and step inside. The radiator clicks. You put your bag down and, for a second, you want to shout: I want to go home.\n\nYou're already home. At least, this is where your mail comes. You think of the kitchen you grew up in, the blue tile by the stove, the sound of someone setting another place at the table. You don't know whether you want to go back there or just get out of here.",
+    story: "The radiator clicks. Your bag is still by the door. This is where your mail comes, where your key fits. Yet you can almost hear someone setting another place at that old kitchen table. You don't know whether you want to go back there or just get out of here.",
     choices: [
       ["Step outside and head to the Station", "station", "Take your keys. Look up the house you remember."],
     ],
@@ -110,7 +110,7 @@ const streets = [
 const map = document.querySelector("#map");
 const context = map.getContext("2d");
 const elements = Object.fromEntries(
-  ["reset", "guide", "help", "map-status", "position", "scene-title", "purpose", "narrative", "rule-label", "navigation", "choices-title", "choices", "place-list", "log-count", "log", "footer-title"]
+  ["reset", "guide", "help", "map-status", "position", "scene-title", "purpose", "narrative", "rule-label", "navigation", "choices-title", "choices", "place-list", "log-count", "log", "footer-title", "opening-illustration", "opening-image"]
     .map(id => [id, document.getElementById(id)])
 );
 
@@ -119,6 +119,7 @@ const englishUi = {
   shared: "Shared keys approved", pass: "Visitor pass issued", noPass: "No visitor pass", home: "Home",
   access: "Access rule", outcome: "Who can enter now", again: "Walk again",
   logStart: "Your walk begins at your apartment.",
+  openingAlt: "A person holds their apartment key and pictures a warm kitchen with an extra bowl set out.",
   privateLane: "PRIVATE LANE", river: "RIVER", north: "N",
   mapLocation: (name, rule) => `Neighborhood map. You are at ${name}. ${rule}`,
 };
@@ -200,6 +201,8 @@ function render(focus = true) {
   elements["scene-title"].textContent = ended ? scene.title : scene.name;
   elements.purpose.textContent = scene.purpose ?? "";
   elements.purpose.hidden = ended;
+  elements["opening-illustration"].hidden = walk.location !== "room";
+  elements["opening-image"].alt = ui.openingAlt;
   elements.narrative.textContent = scene.story;
   elements["rule-label"].textContent = ended ? ui.outcome : ui.access;
   elements.navigation.textContent = ended ? scene.gps : scene.rule;
