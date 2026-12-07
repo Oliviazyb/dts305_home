@@ -9,11 +9,11 @@ const translations = {
       intro: "你手里有钥匙，却还是想回家。",
       guideIntro: "你从自己的公寓出发。你可以去找记忆里的家，也可以看看，今天的你能在这里和谁一起过日子。",
       guideRules: "先看当前地点的通行规则，再决定下一步。",
-      guideMap: "发光箭头标出你的位置。深青色实线是可走路线，深红色虚线是受限路线。",
+      guideMap: "发光箭头标出你的位置。深青色实线是可走路线，深红色虚线是受限路线。星号标出你地图上的「家」。",
       guideChoices: "点击选项，或按对应的数字键。想查其他地点的规则，可以展开地图下方的“地点与通行规则”。",
       close: "关闭", map: "街区地图", you: "你的位置", open: "可走路线", restricted: "受限路线",
       places: "地点与通行规则", next: "接下来想做什么？", log: "行程记录", course: "DTS305 · 期末项目",
-      here: "当前位置", complete: "行程结束", shared: "已批准共享钥匙", pass: "已领取访客证", noPass: "未领取访客证",
+      here: "当前位置", complete: "行程结束", shared: "已批准共享钥匙", pass: "已领取访客证", noPass: "未领取访客证", home: "家",
       access: "通行规则", outcome: "现在谁能进入", again: "再走一次", logStart: "你的行程从公寓开始。",
       privateLane: "私人通道", river: "河流", north: "北",
       mapLocation: (name, rule) => `街区地图。当前位置：${name}。${rule}`,
@@ -72,7 +72,7 @@ const translations = {
         rule: "受现任屋主邀请才能到门廊做客，访客不能过夜。",
         story: "屋主端来一杯茶，又搬来一把椅子。蓝瓷砖已经不在了。你坐在门廊上，听见她女儿在屋里摆碗筷。你先认出了那个声音，才想起为什么熟悉。",
         choices: [
-          ["结束行程，保留旧地址", "让旧屋继续作为地图上的“家”。"],
+          ["把公寓标为「家」", "把旧屋留在地图上，回到现在住的公寓。"],
           ["前往庭院", "看看谁能使用这个社区的公共空间。"],
           ["暂时不设目的地，继续走", "清除今晚的导航目的地，离开门廊。"],
         ],
@@ -85,12 +85,12 @@ const translations = {
         choices: [
           ["提议共享钥匙", "请邻居投票决定是否共享钥匙、轮流关门。"],
           ["借用备用钥匙", "下午六点后你能回来，努尔仍然需要钥匙。"],
-          ["结束行程，保留旧地址", "庭院继续按现有规则开放。"],
+          ["把公寓标为「家」", "回到现在住的公寓。庭院的通行规则照旧。"],
         ],
       },
-      pinned: {
-        title: "你保留了地图上的旧地址。",
-        story: "你把旧地址留在地图上。收到邀请时，你还可以到门廊坐坐。门合上的时候，你想起了早上出发前记忆里的那间厨房。",
+      returnHome: {
+        title: "你把公寓标为了「家」。",
+        story: "你原本盼着再见到那间厨房、那块蓝瓷砖，还有为你多摆的一副碗筷。你打开地图，把童年的地址改成「旧屋」。回到公寓时，你停了一会儿，才在这个地址上输入「家」。你还是说不清自己属于哪里。只是今晚，你想回到这里。",
         gps: "旧屋的门廊仅接受受邀访客。庭院下午六点前对所有人开放，之后需要钥匙。",
       },
       leave: {
@@ -117,11 +117,11 @@ const translations = {
       intro: "Vous avez une clé. Pourtant, vous avez envie de rentrer chez vous.",
       guideIntro: "Vous partez de votre appartement. Cherchez la maison de vos souvenirs ou découvrez avec qui vous pourriez vous sentir chez vous ici.",
       guideRules: "Lisez la règle d’accès du lieu où vous êtes, puis choisissez la suite.",
-      guideMap: "La flèche lumineuse indique votre position. Les lignes bleu-vert continues indiquent les trajets ouverts, et les tirets rouges, les accès restreints.",
+      guideMap: "La flèche lumineuse indique votre position. Les lignes bleu-vert continues indiquent les trajets ouverts, et les tirets rouges, les accès restreints. L’étoile indique l’adresse marquée « Chez moi ».",
       guideChoices: "Cliquez sur une option ou appuyez sur son numéro. Ouvrez « Lieux et règles d’accès » sous la carte pour consulter les règles du quartier.",
       close: "Fermer", map: "Carte du quartier", you: "Vous", open: "Trajet ouvert", restricted: "Accès restreint",
       places: "Lieux et règles d’accès", next: "Que voulez-vous faire ?", log: "Journal du trajet", course: "DTS305 · PROJET FINAL",
-      here: "VOUS ÊTES ICI", complete: "TRAJET TERMINÉ", shared: "Clés partagées approuvées", pass: "Laissez-passer délivré", noPass: "Aucun laissez-passer",
+      here: "VOUS ÊTES ICI", complete: "TRAJET TERMINÉ", shared: "Clés partagées approuvées", pass: "Laissez-passer délivré", noPass: "Aucun laissez-passer", home: "Chez moi",
       access: "Règle d’accès", outcome: "Qui peut entrer maintenant ?", again: "Refaire le trajet", logStart: "Votre trajet commence dans votre appartement.",
       privateLane: "PASSAGE PRIVÉ", river: "RIVIÈRE", north: "N",
       mapLocation: (name, rule) => `Carte du quartier. Vous êtes ici : ${name}. ${rule}`,
@@ -180,7 +180,7 @@ const translations = {
         rule: "La propriétaire actuelle reçoit sur le perron sur invitation. Les visiteurs ne peuvent pas passer la nuit.",
         story: "La propriétaire vous apporte une chaise et une tasse de thé. Le carreau bleu a disparu. Du perron, vous entendez sa fille mettre la table. Vous reconnaissez le bruit avant de comprendre pourquoi il vous est si familier.",
         choices: [
-          ["Terminer ici et garder l’ancienne adresse", "Gardez cette maison marquée « Chez moi » sur la carte."],
+          ["Marquer votre appartement « Chez moi »", "Gardez l’ancienne maison sur la carte et retournez à votre appartement."],
           ["Aller à la Cour commune", "Découvrez qui peut utiliser cet espace partagé."],
           ["Continuer à marcher sans destination", "Effacez la destination pour ce soir et quittez le perron."],
         ],
@@ -193,12 +193,12 @@ const translations = {
         choices: [
           ["Proposer des clés partagées", "Demandez aux voisins de voter sur l’accès partagé et les tours de fermeture."],
           ["Emprunter la clé de secours", "Vous pourrez revenir après 18 h. Noor aura toujours besoin d’une clé."],
-          ["Terminer ici et garder l’ancienne adresse", "La cour garde ses règles d’accès actuelles."],
+          ["Marquer votre appartement « Chez moi »", "Retournez à votre appartement. Les règles d’accès à la cour restent les mêmes."],
         ],
       },
-      pinned: {
-        title: "L’ancienne adresse reste sur la carte.",
-        story: "Vous gardez l’adresse sur votre carte. Quand on vous invite, vous pouvez vous asseoir sur le perron. La porte se referme et vous retrouvez la cuisine telle que vous l’imaginiez ce matin.",
+      returnHome: {
+        title: "Vous marquez votre appartement « Chez moi ».",
+        story: "Vous espériez retrouver la cuisine, le carreau bleu et un couvert déjà mis pour vous. Sur la carte, vous renommez l’adresse « Ancienne maison ». De retour à votre appartement, vous hésitez un instant avant d’écrire « Chez moi ». Vous ne savez toujours pas où vous vous sentez à votre place. Mais ce soir, c’est ici que vous avez envie de rentrer.",
         gps: "Le perron de l’Ancienne maison se visite sur invitation. La Cour commune est ouverte à tous jusqu’à 18 h. Après, il faut une clé.",
       },
       leave: {

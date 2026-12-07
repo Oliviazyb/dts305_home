@@ -56,7 +56,7 @@ const originalScenes = {
     rule: "The current owner allows porch visits by invitation. You can't stay overnight.",
     story: "The owner brings out a chair and a cup of tea. The blue tile is gone. From the porch, you hear her daughter setting the table. You recognize the sound before you remember why it matters.",
     choices: [
-      ["End here and keep the old address", "pinned", "Keep the house marked as Home on your map."],
+      ["Mark your apartment as Home", "returnHome", "Keep the old house on the map and head back to your apartment."],
       ["Go to the Courtyard", "yard", "Find out who can use the neighborhood's shared space."],
       ["Keep walking without a destination", "leave", "Clear the destination for tonight and leave the porch."],
     ],
@@ -69,12 +69,12 @@ const originalScenes = {
     choices: [
       ["Propose shared keys", "shared", "Ask the neighbors to vote on shared access and closing shifts.", "shared"],
       ["Borrow the spare key", "spare", "You can come back after 6 p.m. Noor still needs a key."],
-      ["End here and keep the old address", "pinned", "Leave the courtyard access rules as they are."],
+      ["Mark your apartment as Home", "returnHome", "Head back to your apartment. The courtyard keeps its current rules."],
     ],
   },
-  pinned: {
-    title: "The old address stays pinned.",
-    story: "You keep the old address on your map. You can visit the porch when invited. When the door closes, you remember the kitchen exactly as it was this morning.",
+  returnHome: {
+    title: "You mark your apartment as Home.",
+    story: "You were hoping for that kitchen, the blue tile, and a place already set for you. You open the map and rename the address Old House. When you get to your apartment, you pause before typing Home. You still can’t say where you belong. Tonight, though, this is where you want to go.",
     gps: "You can visit the Old House by invitation. Anyone can use the Courtyard before 6 p.m. Only key holders can enter after that.",
   },
   leave: {
@@ -116,7 +116,7 @@ const elements = Object.fromEntries(
 
 const englishUi = {
   here: "YOU ARE HERE", complete: "WALK COMPLETE",
-  shared: "Shared keys approved", pass: "Visitor pass issued", noPass: "No visitor pass",
+  shared: "Shared keys approved", pass: "Visitor pass issued", noPass: "No visitor pass", home: "Home",
   access: "Access rule", outcome: "Who can enter now", again: "Walk again",
   logStart: "Your walk begins at your apartment.",
   privateLane: "PRIVATE LANE", river: "RIVER", north: "N",
@@ -188,6 +188,7 @@ function choose(index) {
   walk.log.push({ from: walk.location, index });
   walk.location = next;
   if (scenes[next].point) walk.stop = next;
+  else if (next === "returnHome") walk.stop = "room";
   render();
 }
 
@@ -365,6 +366,9 @@ function drawLandmark(id, x, y) {
 }
 
 function drawMap(scene) {
+  const home = walk.location === "returnHome" ? "room" : walk.location === "room" || walk.location === "leave" ? null : "porch";
+  const homeLabel = home ? ` ${ui.home} — ${scenes[home].name}.` : "";
+  map.setAttribute("aria-label", ui.mapLocation(scenes[walk.stop].name, scene.rule ?? scene.gps) + homeLabel);
   if (!context) return;
   drawWinterMapBase();
   const open = new Set(scene.choices?.map(([, target]) => target));
@@ -428,14 +432,14 @@ function drawMap(scene) {
       context.fill();
     }
     context.font = "bold 22px Georgia";
-    const width = Math.min(context.measureText(name).width, 156);
+    const label = id === home ? `★ ${name}` : name;
+    const width = Math.min(context.measureText(label).width, 156);
     const left = Math.max(10, Math.min(x - width / 2, map.width - width - 10));
     context.fillStyle = here ? "#f8dfb9" : "#f7efe3";
     context.fillRect(left - 7, y + 15, width + 14, 28);
     context.fillStyle = "#292b38";
-    context.fillText(name, left, y + 36, width);
+    context.fillText(label, left, y + 36, width);
   }
-  map.setAttribute("aria-label", ui.mapLocation(scenes[walk.stop].name, scene.rule ?? scene.gps));
 }
 
 elements.help.onclick = () => elements.guide.showModal();
