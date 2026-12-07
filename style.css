@@ -34,6 +34,7 @@ canvas{display:block;width:100%;height:auto}
 .guide::backdrop{background:rgb(36 42 36 / 55%)}
 .guide ul{padding-left:22px;color:var(--muted)}
 .guide li+li{margin-top:6px}
+.guide form{display:flex;justify-content:flex-end}
 .guide .choice{background:var(--green);border-color:var(--green);color:white}
 .story h2{font-size:clamp(2rem,4vw,3.15rem);line-height:1.01;margin:10px 0 14px}
 #narrative{color:var(--muted)}
