@@ -296,13 +296,13 @@ function drawMap(scene) {
   }));
   for (const { points } of routes) drawLine(points, 9, "#f8f1e2", [], true);
   for (const { points, restricted } of routes) {
-    drawLine(points, restricted ? 3 : 2, restricted ? "#794858" : "#aca392", restricted ? [8, 6] : [], true);
+    drawLine(points, restricted ? 4 : 2, restricted ? "#8b243b" : "#aca392", restricted ? [13, 8] : [], true);
   }
   for (const { points, active, restricted } of routes) {
-    if (active && !restricted) drawLine(points, 5, "#9d561c", [1, 10], true);
+    if (active && !restricted) drawLine(points, 5, "#145d60", [], true);
   }
   if (walk.shared) {
-    drawLine([scenes.market.point, ...streets[6][2], scenes.yard.point], 5, "#9d561c", [1, 10], true);
+    drawLine([scenes.market.point, ...streets[6][2], scenes.yard.point], 5, "#145d60", [], true);
   }
   context.font = "bold 13px monospace";
   context.fillStyle = "#714534";
