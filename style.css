@@ -29,6 +29,10 @@ canvas{display:block;width:100%;height:auto}
 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:3px}
 .current{background:var(--orange)}.route{background:var(--green)}.closed{border:1px dashed var(--orange)}
 .story{padding:25px}
+.guide{max-width:650px}
+.guide ul{padding-left:22px;color:var(--muted)}
+.guide li+li{margin-top:6px}
+.guide .choice{background:var(--green);border-color:var(--green);color:white}
 .story h2{font-size:clamp(2rem,4vw,3.15rem);line-height:1.01;margin:10px 0 14px}
 #narrative{color:var(--muted)}
 #navigation{margin:17px 0;background:#e8e9d9;color:#264332;border-left:3px solid var(--green);padding:10px 11px;font-size:.87rem}

@@ -69,15 +69,15 @@ const streets = [
 const map = document.querySelector("#map");
 const context = map.getContext("2d");
 const elements = Object.fromEntries(
-  ["reset", "map-status", "position", "scene-title", "narrative", "navigation", "choices", "log-count", "log"]
+  ["reset", "guide", "start", "walk", "map-status", "position", "scene-title", "narrative", "navigation", "choices", "log-count", "log"]
     .map(id => [id, document.getElementById(id)])
 );
 
 let walk;
 
-function restart(focus = true) {
+function restart() {
   walk = { location: "station", log: [], pass: false, shared: false };
-  render(focus);
+  render();
 }
 
 function choose([label, next, flag]) {
@@ -85,10 +85,10 @@ function choose([label, next, flag]) {
   if (flag) walk[flag] = true;
   walk.log.push(`${from} — ${label}.`);
   walk.location = next;
-  render(true);
+  render();
 }
 
-function render(focus) {
+function render() {
   const scene = scenes[walk.location];
   elements.position.textContent = scene.choices ? `CURRENT STOP / ${scene.name}` : "WALK COMPLETE";
   elements["map-status"].textContent = walk.shared ? "SHARED ACCESS" : walk.pass ? "TEMPORARY PASS" : "PUBLIC ACCESS";
@@ -114,7 +114,7 @@ function render(focus) {
     return item;
   }));
   drawMap(scene);
-  if (focus) elements["scene-title"].focus();
+  elements["scene-title"].focus();
 }
 
 function drawLine(points, width, color, dash = []) {
@@ -186,12 +186,16 @@ function drawMap(scene) {
   map.setAttribute("aria-label", `Neighborhood map. You are at ${scene.name}. ${scene.gps}`);
 }
 
+elements.start.onclick = () => {
+  elements.guide.hidden = true;
+  elements.walk.hidden = false;
+  elements.reset.hidden = false;
+  restart();
+};
 elements.reset.onclick = () => restart();
 document.addEventListener("keydown", event => {
-  if (event.altKey || event.ctrlKey || event.metaKey || event.repeat) return;
+  if (elements.walk.hidden || event.altKey || event.ctrlKey || event.metaKey || event.repeat) return;
   const index = ["1", "2", "3"].indexOf(event.key);
   const choice = scenes[walk.location].choices?.[index];
   if (choice) choose(choice);
 });
-
-restart(false);

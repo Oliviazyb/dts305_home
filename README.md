@@ -4,7 +4,7 @@ A browser-based narrative game for DTS305. You save a remembered address as Home
 
 ## Play
 
-Open `index.html` in a browser. The game runs offline with no installation. Click a choice or press **1**, **2**, or **3**. Expand **Walk log** to revisit your decisions or use **Restart walk** to try another route.
+Open `index.html` in a browser. The game runs offline with no installation. Read the opening guide and select **Begin the walk**. Click a choice or press **1**, **2**, or **3**. Expand **Walk log** to revisit your decisions or use **Restart walk** to try another route.
 
 ## Design
 
