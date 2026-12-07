@@ -48,23 +48,13 @@
     </ul>
     <form method="dialog"><button id="close-guide" class="choice" autofocus data-i18n="close">Close</button></form>
   </dialog>
-  <dialog id="opening-dialog" class="story opening-dialog" aria-label="At the apartment door">
-    <div class="opening-scene">
-      <div class="opening-art" role="img" id="opening-image">
-        <div class="opening-memory" aria-hidden="true"></div>
-        <img class="opening-character" src="assets/apartment-character.png" alt="">
-        <img class="opening-neighbor" src="assets/apartment-neighbor.png" alt="">
-      </div>
-      <div id="opening-dialogue" class="opening-dialogue">
-        <p class="speech-bubble neighbor-bubble" data-i18n="openingIncoming">Just got home?</p>
-        <p class="speech-bubble reply-bubble" data-i18n="openingReply">Yeah, I’m home.</p>
-      </div>
+  <dialog id="opening-dialog" class="story opening-dialog" aria-labelledby="opening-thought">
+    <div class="opening-scene" role="img" id="opening-image">
+      <div class="opening-memory" aria-hidden="true"></div>
+      <img class="opening-character" src="assets/apartment-character.png" alt="" aria-hidden="true">
     </div>
-    <p id="opening-thought" data-i18n="openingThought" hidden>“I want to go home, back to when it all felt right.”</p>
-    <form method="dialog">
-      <button id="opening-next" type="button" class="choice" autofocus data-i18n="openingNext">Next</button>
-      <button id="opening-continue" class="choice" data-i18n="openingContinue" hidden>Continue</button>
-    </form>
+    <p id="opening-thought" data-i18n="openingThought">“I want to go home, back to when it all felt right.”</p>
+    <form method="dialog"><button class="choice" autofocus data-i18n="openingContinue">Continue</button></form>
   </dialog>
   <div class="workspace">
     <section class="map-panel" aria-labelledby="map-title">

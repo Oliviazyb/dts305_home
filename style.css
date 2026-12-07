@@ -93,31 +93,16 @@ canvas { display: block; width: 100%; height: auto; }
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  min-height: 235px;
+  min-height: 195px;
   aspect-ratio: 16 / 9;
   background: radial-gradient(ellipse at 22% 34%, #7c8598, transparent 51%), linear-gradient(125deg, #4b5268, #242b41 66%);
-}
-.opening-art { position: absolute; inset: 0; }
-.opening-dialog[data-stage="dialogue"] .opening-art::before {
-  content: "";
-  position: absolute;
-  right: 12%;
-  bottom: 0;
-  width: 29%;
-  height: 78%;
-  border: 3px solid #e1b98b45;
-  border-bottom: 0;
-  border-radius: 3px 3px 0 0;
-  background: linear-gradient(115deg, #ac774b3d, #2b273448);
 }
 .opening-memory {
   position: absolute;
   inset: 0 0 0 31%;
-  opacity: 0;
   background: url("assets/apartment-memory.jpg") right 48% / auto 116% no-repeat;
   mask-image: radial-gradient(ellipse 67% 68% at 64% 46%, #000 47%, transparent 85%);
 }
-.opening-dialog[data-stage="memory"] .opening-memory { opacity: 1; }
 .opening-character {
   position: absolute;
   bottom: -4%;
@@ -134,69 +119,13 @@ canvas { display: block; width: 100%; height: auto; }
   font: italic clamp(1.4rem, 4vw, 2.2rem)/1.25 var(--serif);
   text-align: center;
 }
-.opening-dialog[data-stage="dialogue"] .opening-character { height: 77%; }
-.opening-neighbor {
-  display: none;
-  position: absolute;
-  right: 4%;
-  bottom: -4%;
-  width: 45%;
-  height: 81%;
-  object-fit: contain;
-  object-position: center bottom;
-}
-.opening-dialog[data-stage="dialogue"] .opening-neighbor { display: block; }
-.opening-dialogue {
-  position: absolute;
-  inset: 7% 7% auto;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  align-items: start;
-  gap: 12px;
-}
-.opening-dialogue[hidden] { display: none; }
-.speech-bubble {
-  position: relative;
-  width: fit-content;
-  margin-inline: auto;
-  padding: 7px clamp(9px, 2.2vw, 17px);
-  border: 1px solid #bc956e;
-  border-radius: 18px;
-  background: #fff7e8;
-  color: #332a25;
-  font-size: clamp(.82rem, 2.8vw, 1.06rem);
-  line-height: 1.3;
-  box-shadow: 0 2px 10px #161b343d;
-}
-.speech-bubble::after {
-  content: "";
-  position: absolute;
-  bottom: -6px;
-  left: 53%;
-  width: 9px;
-  height: 9px;
-  border-right: 1px solid #bc956e;
-  border-bottom: 1px solid #bc956e;
-  background: #fff7e8;
-  transform: rotate(45deg);
-}
-.neighbor-bubble { grid-column: 2; grid-row: 1; }
-.reply-bubble { grid-column: 1; grid-row: 1; }
 .opening-dialog form { display: flex; justify-content: flex-end; padding: 4px 14px 14px; }
 .opening-dialog .choice { background: #79441f; border-color: #79441f; color: white; padding-inline: 17px; }
-.opening-dialog .choice[hidden] { display: none; }
 .opening-dialog .choice:hover { background: #603418; }
 @media (prefers-reduced-motion: no-preference) {
+  .opening-dialog[open] .opening-memory { animation: memory-appears 1s ease-out .2s both; }
   .opening-dialog[open] .opening-character { animation: quiet-breath 3s ease-in-out 2; }
-  .opening-dialog[open][data-stage="dialogue"] .opening-neighbor { animation: quiet-breath 3.4s ease-in-out 2; transform-origin: 50% 95%; }
-  .opening-dialog[open][data-stage="dialogue"] .speech-bubble { animation: bubble-appears .3s ease-out .18s both; }
-  .opening-dialog[open][data-stage="dialogue"] .reply-bubble { animation-delay: .8s; }
-  .opening-dialog[open][data-stage="memory"] .opening-memory { animation: memory-appears 1s ease-out both; }
-  .opening-dialog[open][data-stage="memory"] #opening-thought { animation: thought-appears .55s ease-out .6s both; }
-}
-@keyframes bubble-appears {
-  from { opacity: 0; transform: translateY(6px) scale(.96); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
+  .opening-dialog[open] #opening-thought { animation: thought-appears .55s ease-out .6s both; }
 }
 @keyframes memory-appears {
   from { opacity: 0; transform: scale(.96); }
