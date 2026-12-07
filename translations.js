@@ -93,6 +93,7 @@ const translations = {
       },
       returnHome: {
         title: "你把公寓标为了「家」。",
+        reflection: "穷尽一生都在找自己的精神故乡",
         artAlt: "主角回到公寓，把钥匙放在一盏暖灯旁。",
         story: "你原本盼着再见到那间厨房、那块蓝瓷砖，还有为你多摆的一副碗筷。你打开地图，把童年的地址改成「旧屋」。回到公寓时，你停了一会儿，才在这个地址上输入「家」。你还是说不清自己属于哪里。只是今晚，你想回到这里。",
         gps: "旧屋的门廊仅接受受邀访客。庭院下午六点前对所有人开放，之后需要钥匙。",
@@ -210,6 +211,7 @@ const translations = {
       },
       returnHome: {
         title: "Vous marquez votre appartement « Chez moi ».",
+        reflection: "On passe sa vie à chercher un endroit où l’âme se sent chez elle.",
         artAlt: "De retour à l’appartement, le personnage pose sa clé près d’une lampe à la lumière chaude.",
         story: "Vous espériez retrouver la cuisine, le carreau bleu et un couvert déjà mis pour vous. Sur la carte, vous renommez l’adresse « Ancienne maison ». De retour à votre appartement, vous hésitez un instant avant d’écrire « Chez moi ». Vous ne savez toujours pas où vous vous sentez à votre place. Mais ce soir, c’est ici que vous avez envie de rentrer.",
         gps: "Le perron de l’Ancienne maison se visite sur invitation. La Cour commune est ouverte à tous jusqu’à 18 h. Après, il faut une clé.",

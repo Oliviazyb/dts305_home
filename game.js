@@ -74,6 +74,7 @@ const originalScenes = {
   },
   returnHome: {
     title: "You mark your apartment as Home.",
+    reflection: "We spend a lifetime looking for a place where our souls feel at home.",
     art: "apartment",
     artAlt: "Back in the apartment, the traveler puts their key down beside a warm lamp.",
     story: "You were hoping for that kitchen, the blue tile, and a place already set for you. You open the map and rename the address Old House. When you get to your apartment, you pause before typing Home. You still can’t say where you belong. Tonight, though, this is where you want to go.",
