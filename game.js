@@ -98,6 +98,7 @@ const originalScenes = {
   },
   shared: {
     title: "You and Noor share access.",
+    reflection: "Can we make room for each other here, too?",
     art: "shared-keys",
     artAlt: "Noor offers the traveler a key as neighbors set a table inside the open courtyard.",
     story: "The neighbors vote to try the proposal for a month. Noor puts her name down for Friday closings and hands you a second key. On your phone, the old address is still starred. You add the courtyard beside it.",
@@ -121,7 +122,7 @@ const streets = [
 const map = document.querySelector("#map");
 const context = map.getContext("2d");
 const elements = Object.fromEntries(
-  ["reset", "guide", "help", "map-status", "position", "scene-title", "purpose", "narrative", "rule-label", "navigation", "choices-title", "choices", "place-list", "log-count", "log", "footer-title", "opening-dialog", "opening-image", "apartment-illustration", "apartment-image", "ending-dialog", "ending-title", "ending-image", "ending-reflection", "ending-story"]
+  ["reset", "guide", "help", "map-status", "position", "scene-title", "purpose", "narrative", "rule-label", "navigation", "choices-title", "choices", "place-list", "log-count", "log", "footer-title", "opening-dialog", "opening-image", "apartment-illustration", "apartment-image", "ending-dialog", "ending-title", "ending-image", "ending-reflection", "ending-story", "ending-illustration", "ending-page-image", "ending-page-reflection"]
     .map(id => [id, document.getElementById(id)])
 );
 
@@ -205,15 +206,7 @@ function choose(index) {
   if (scene.point) walk.stop = next;
   else if (next === "returnHome") walk.stop = "room";
   render(Boolean(scene.choices));
-  if (!scene.choices) {
-    elements["ending-title"].textContent = scene.title;
-    elements["ending-image"].alt = scene.artAlt;
-    elements["ending-image"].src = `assets/ending-${scene.art}.jpg`;
-    elements["ending-reflection"].textContent = scene.reflection ?? "";
-    elements["ending-reflection"].hidden = !scene.reflection;
-    elements["ending-story"].textContent = scene.story;
-    elements["ending-dialog"].showModal();
-  }
+  if (!scene.choices) elements["ending-dialog"].showModal();
 }
 
 function render(focus = true) {
@@ -222,11 +215,26 @@ function render(focus = true) {
   elements.position.textContent = ended ? ui.complete : ui.here;
   elements["map-status"].textContent = walk.shared ? ui.shared : walk.pass ? ui.pass : ui.noPass;
   elements["scene-title"].textContent = ended ? scene.title : scene.name;
+  elements["scene-title"].classList.toggle("place-title", !ended);
   elements.purpose.textContent = scene.purpose ?? "";
   elements.purpose.hidden = ended;
   elements["opening-image"].setAttribute("aria-label", ui.openingAlt);
   elements["apartment-illustration"].hidden = walk.location !== "room";
   elements["apartment-image"].alt = ui.openingAlt;
+  elements["ending-illustration"].hidden = !ended;
+  if (ended) {
+    const imageUrl = `assets/ending-${scene.art}.jpg`;
+    for (const id of ["ending-image", "ending-page-image"]) {
+      elements[id].alt = scene.artAlt;
+      elements[id].src = imageUrl;
+    }
+    for (const id of ["ending-reflection", "ending-page-reflection"]) {
+      elements[id].textContent = scene.reflection ?? "";
+      elements[id].hidden = !scene.reflection;
+    }
+    elements["ending-title"].textContent = scene.title;
+    elements["ending-story"].textContent = scene.story;
+  }
   elements.narrative.textContent = scene.story;
   elements["rule-label"].textContent = ended ? ui.outcome : ui.access;
   elements.navigation.textContent = ended ? scene.gps : scene.rule;

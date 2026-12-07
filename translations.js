@@ -7,6 +7,7 @@ const translations = {
       language: "语言", brand: "回家之路", help: "怎么玩", reset: "重新出发 ↺",
       title: "重新规划", subtitle: "回家的路",
       intro: "你手里有钥匙，却还是想回家。",
+      introQuestion: "但是真的能回到家吗？",
       openingThought: "「我要回家，回到最初的美好。」",
       openingContinue: "继续",
       openingAlt: "一个人握着公寓的钥匙，脑海里浮现一间亮着暖灯的厨房，桌上多摆了一副碗筷。",
@@ -114,6 +115,7 @@ const translations = {
       },
       shared: {
         title: "你和努尔都有了钥匙。",
+        reflection: "我们能不能让这个地方也容得下彼此？",
         artAlt: "庭院的门敞开着。邻居们在摆桌子，努尔递给主角一把钥匙。",
         story: "邻居们投票决定试行一个月。努尔报名负责周五关门，并递给你第二把钥匙。手机上旧地址还标着星，你在它旁边加上了庭院。",
         gps: "试行一个月。你和努尔在下午六点后都能进入。邻居们届时会一起重新讨论规则。",
@@ -125,6 +127,7 @@ const translations = {
       language: "Langue", brand: "LE CHEMIN DU RETOUR", help: "Comment jouer", reset: "Recommencer ↺",
       title: "Recalculer le", subtitle: "chemin du retour",
       intro: "Vous avez une clé. Pourtant, vous avez envie de rentrer chez vous.",
+      introQuestion: "Mais peut-on vraiment rentrer chez soi ?",
       openingThought: "« Je veux rentrer chez moi, retrouver la douceur des premiers jours. »",
       openingContinue: "Continuer",
       openingAlt: "Une personne tient sa clé d’appartement et imagine une cuisine éclairée d’une lumière chaude, où un bol de plus a été posé sur la table.",
@@ -232,6 +235,7 @@ const translations = {
       },
       shared: {
         title: "Vous et Noor partagez l’accès.",
+        reflection: "Peut-on se faire une place les uns aux autres ici aussi ?",
         artAlt: "La grille est ouverte. Noor tend une clé au personnage pendant que les voisins préparent la table.",
         story: "Les voisins votent pour un mois d’essai. Noor s’inscrit pour fermer le vendredi et vous tend une deuxième clé. Sur votre téléphone, l’ancienne adresse a toujours son étoile. Vous ajoutez la cour à côté.",
         gps: "Pendant un mois, Noor et vous pourrez entrer après 18 h. Les voisins réexamineront ensuite les règles ensemble.",

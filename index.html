@@ -28,7 +28,7 @@
 <main>
   <section class="hero" aria-labelledby="game-title">
     <h1 id="game-title"><span data-i18n="title">Recalculating</span><br><em data-i18n="subtitle">the Way Home</em></h1>
-    <p class="intro" data-i18n="intro">You have a key. You still want to go home.</p>
+    <p class="intro"><span data-i18n="intro">You have a key. You still want to go home.</span><span class="intro-question" data-i18n="introQuestion">Can you ever really go home?</span></p>
   </section>
   <dialog id="guide" class="story guide" aria-labelledby="guide-title">
     <label class="language-control">
@@ -78,6 +78,10 @@
         <strong id="rule-label"></strong>
         <p id="navigation"></p>
       </div>
+      <figure id="ending-illustration" class="ending-illustration" hidden>
+        <img id="ending-page-image" width="1280" height="720" alt="">
+        <figcaption id="ending-page-reflection"></figcaption>
+      </figure>
       <figure id="apartment-illustration" class="apartment-illustration" hidden>
         <img id="apartment-image" src="assets/apartment-memory.jpg" width="1440" height="810" alt="">
         <figcaption data-i18n="openingThought">“I want to go home, back to when it all felt right.”</figcaption>
