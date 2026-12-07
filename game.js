@@ -3,7 +3,7 @@
 const originalScenes = {
   room: {
     name: "Your Apartment", point: [54, 318],
-    purpose: "This is where you live now.",
+    purpose: "This is where you live now.\nSet out from here to find the home you remember.",
     rule: "You have a key to this apartment. You can come and go.",
     story: "You turn your key and step inside. The radiator clicks. You put your bag down and, for a second, you want to shout: I want to go home.\n\nYou're already home. At least, this is where your mail comes. You think of the kitchen you grew up in, the blue tile by the stove, the sound of someone setting another place at the table. You don't know whether you want to go back there or just get out of here.",
     choices: [

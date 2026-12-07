@@ -21,7 +21,7 @@ const translations = {
     scenes: {
       room: {
         name: "你的公寓",
-        purpose: "这是你现在住的地方。",
+        purpose: "这是你现在住的地方。\n从这里出发，去找记忆中的家。",
         rule: "你有公寓的钥匙，随时可以出门或回来。",
         story: "你用钥匙开门，走了进去。暖气管轻轻响了一下。你放下包，忽然很想喊一句：我要回家。\n\n可你明明已经在家了。至少，你的信都寄到这里。你想起小时候的厨房、灶台旁的蓝瓷砖，还有谁在饭桌上多摆了一副碗筷。你说不清自己是想回到那儿，还是只想离开这里。",
         choices: [["出门去车站", "带上钥匙，查一查记忆里的那个地址。"]],
@@ -129,7 +129,7 @@ const translations = {
     scenes: {
       room: {
         name: "Votre appartement",
-        purpose: "C’est ici que vous vivez aujourd’hui.",
+        purpose: "C’est ici que vous vivez aujourd’hui.\nPartez d’ici à la recherche du foyer dont vous vous souvenez.",
         rule: "Vous avez la clé de l’appartement. Vous pouvez aller et venir.",
         story: "Vous tournez la clé et entrez. Le radiateur cliquette. Vous posez votre sac et, l’espace d’une seconde, vous avez envie de crier : « Je veux rentrer chez moi. »\n\nVous y êtes déjà. C’est du moins ici que votre courrier arrive. Vous repensez à la cuisine de votre enfance, au carreau bleu près de la cuisinière, au bruit de quelqu’un qui ajoute un couvert. Vous ne savez plus si vous voulez retourner là-bas ou simplement sortir d’ici.",
         choices: [["Sortir et aller à la gare", "Prenez vos clés et recherchez la maison de vos souvenirs."]],
