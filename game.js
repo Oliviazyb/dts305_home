@@ -158,7 +158,7 @@ function render(focus = true) {
   if (focus) elements["scene-title"].focus();
 }
 
-function drawLine(points, width, color, dash = []) {
+function drawLine(points, width, color, dash = [], rounded = false) {
   context.beginPath();
   context.setLineDash(dash);
   context.lineWidth = width;
@@ -166,8 +166,11 @@ function drawLine(points, width, color, dash = []) {
   context.lineJoin = "round";
   context.lineCap = "round";
   points.forEach(([x, y], index) => {
-    if (index) context.lineTo(x, y);
-    else context.moveTo(x, y);
+    if (index === 0) context.moveTo(x, y);
+    else if (rounded && index < points.length - 1) {
+      const [nextX, nextY] = points[index + 1];
+      context.quadraticCurveTo(x, y, (x + nextX) / 2, (y + nextY) / 2);
+    } else context.lineTo(x, y);
   });
   context.stroke();
   context.setLineDash([]);
@@ -218,7 +221,28 @@ function drawWinterMapBase() {
 
 function drawLandmark(id, x, y) {
   context.save();
-  context.translate(x, y - 32);
+  context.translate(x, y - 48);
+
+  const sky = context.createLinearGradient(0, -27, 0, 24);
+  sky.addColorStop(0, id === "porch" ? "#efc185" : "#a9b5c8");
+  sky.addColorStop(1, "#f8edd8");
+  context.beginPath();
+  context.arc(0, 0, 28, 0, Math.PI * 2);
+  context.fillStyle = sky;
+  context.fill();
+  context.strokeStyle = "#fff7e4";
+  context.lineWidth = 3;
+  context.stroke();
+  context.clip();
+
+  context.beginPath();
+  context.ellipse(-4, 24, 39, 15, -.09, 0, Math.PI * 2);
+  context.fillStyle = "#fbf4e7";
+  context.fill();
+  drawLine([[-20, 14], [-18, -7], [-19, -15]], 1, "#706468");
+  drawLine([[-18, -5], [-23, -10]], 1, "#706468");
+  drawLine([[-18, -2], [-13, -10]], 1, "#706468");
+
   context.fillStyle = "#f1e5ce";
   context.strokeStyle = "#695f64";
   context.lineWidth = 2;
@@ -249,6 +273,14 @@ function drawLandmark(id, x, y) {
     context.fillStyle = "#e9ab58";
     context.fillRect(-8, 0, 5, 6);
     context.fillRect(3, 0, 5, 6);
+    if (id === "market") {
+      for (let stripe = 0; stripe < 6; stripe++) {
+        context.fillStyle = stripe % 2 ? "#f5dfb9" : "#a05c45";
+        context.fillRect(-12 + stripe * 4, -4, 4, 5);
+      }
+    }
+    if (id === "office") drawLine([[0, -3], [0, 10]], 2, "#695f64");
+    if (id === "station") drawLine([[-17, 13], [17, 13]], 2, "#695f64");
   }
   context.restore();
 }
@@ -262,13 +294,16 @@ function drawMap(scene) {
     active: (from === walk.location && open.has(to)) || (to === walk.location && open.has(from)),
     restricted: (from === "gate" && to === "porch") || (from === "office" && to === "porch" && !walk.pass),
   }));
-  for (const { points, active, restricted } of routes) {
-    drawLine(points, 15, "#f9f0e3");
-    drawLine(points, 3, restricted ? "#794858" : "#aca392", restricted ? [5, 7] : []);
-    if (active && !restricted) drawLine(points, 6, "#345662");
+  for (const { points } of routes) drawLine(points, 9, "#f8f1e2", [], true);
+  for (const { points, restricted } of routes) {
+    drawLine(points, restricted ? 3 : 2, restricted ? "#794858" : "#aca392", restricted ? [8, 6] : [], true);
   }
-  drawLine([[319, 128], [440, 128], [440, 384], [319, 384]], 2, "#794858", [5, 6]);
-  if (walk.shared) drawLine([scenes.market.point, ...streets[6][2], scenes.yard.point], 6, "#345662");
+  for (const { points, active, restricted } of routes) {
+    if (active && !restricted) drawLine(points, 5, "#9d561c", [1, 10], true);
+  }
+  if (walk.shared) {
+    drawLine([scenes.market.point, ...streets[6][2], scenes.yard.point], 5, "#9d561c", [1, 10], true);
+  }
   context.font = "bold 13px monospace";
   context.fillStyle = "#714534";
   context.fillText("PRIVATE LANE", 322, 357);
@@ -287,6 +322,7 @@ function drawMap(scene) {
     const { point: [x, y], name } = scenes[id];
     const here = id === walk.stop;
     drawLandmark(id, x, y);
+    drawLine([[x, y - 20], [x, y - 5]], 2, "#8b735f");
     if (here) {
       const glow = context.createRadialGradient(x, y, 6, x, y, 28);
       glow.addColorStop(0, "#edb66cda");
@@ -301,6 +337,16 @@ function drawMap(scene) {
     context.lineWidth = 3;
     context.strokeStyle = "#fcf8ed";
     context.stroke();
+    if (here) {
+      context.beginPath();
+      context.moveTo(x + 5, y - 6);
+      context.lineTo(x + 2, y + 6);
+      context.lineTo(x - 1, y + 1);
+      context.lineTo(x - 6, y);
+      context.closePath();
+      context.fillStyle = "#fff6df";
+      context.fill();
+    }
     context.font = "bold 22px Georgia";
     const width = context.measureText(name).width;
     const left = x - width / 2;

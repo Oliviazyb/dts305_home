@@ -7,7 +7,7 @@
   --line: #d8c9b5;
   --amber: #edbc7f;
   --rust: #8e421f;
-  --route: #345662;
+  --route: #9d561c;
   --restricted: #794858;
   --serif: Georgia, serif;
   --mono: ui-monospace, monospace;
@@ -61,7 +61,7 @@ canvas { display: block; width: 100%; height: auto; }
 .legend span { display: inline-flex; align-items: center; gap: 5px; }
 .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; }
 .current { background: #a95126; }
-.legend-line { display: inline-block; width: 16px; border-top: 3px solid var(--route); }
+.legend-line { display: inline-block; width: 16px; border-top: 3px dotted var(--route); }
 .legend-line.closed { border-top: 2px dashed var(--restricted); }
 .place-directory { border-top: 1px solid var(--line); padding: 11px 18px; }
 .place-directory summary, .journal summary { cursor: pointer; font-size: .9rem; font-weight: 650; }
