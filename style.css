@@ -23,7 +23,7 @@ button { font: inherit; cursor: pointer; }
 button:focus-visible, summary:focus-visible { outline: 3px solid #b96b31; outline-offset: 4px; }
 h1, h2, p { margin: 0; }
 h1, h2 { font: 400 2rem/1.08 var(--serif); }
-.mast, main, footer { width: min(860px, calc(100% - 40px)); margin-inline: auto; }
+.mast, main, footer { width: min(1160px, calc(100% - 40px)); margin-inline: auto; }
 .mast, footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: #f4e8d5; padding: 15px 0; }
 .mast { border-bottom: 1px solid #ffffff30; }
 .brand, .eyebrow, footer, #map-status { font: 700 .72rem/1.4 var(--mono); letter-spacing: .075em; }
@@ -49,7 +49,7 @@ main { padding-top: 20px; }
 .hero h1 { font-size: clamp(2.75rem, 7vw, 5.3rem); letter-spacing: -.055em; line-height: .91; }
 .hero em { color: #ffdbac; }
 .intro { margin-top: 15px; max-width: 29ch; color: #fff4e5; text-shadow: 0 1px 5px #151d32; }
-.workspace { display: grid; gap: 16px; }
+.workspace { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: start; gap: 16px; }
 .map-panel, .story, .journal { border: 1px solid var(--line); border-radius: 12px; background: var(--paper); overflow: hidden; }
 .map-head, .legend { display: flex; align-items: center; gap: 15px; padding: 12px 18px; }
 .map-head { justify-content: space-between; }
@@ -94,6 +94,9 @@ canvas { display: block; width: 100%; height: auto; }
 #log-count { margin-left: 7px; color: var(--muted); }
 #log { padding-right: 20px; color: var(--muted); font-size: .9rem; }
 footer { margin-top: 10px; }
+@media (max-width: 760px) {
+  .workspace { grid-template-columns: minmax(0, 1fr); }
+}
 @media (max-width: 540px) {
   .mast, main, footer { width: calc(100% - 24px); }
   .mast { gap: 6px; }
