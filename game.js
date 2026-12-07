@@ -1,11 +1,20 @@
 "use strict";
 
 const originalScenes = {
+  room: {
+    name: "Your Apartment", point: [54, 318],
+    purpose: "This is where you live now.",
+    rule: "You have a key to this apartment. You can come and go.",
+    story: "You turn your key and step inside. The radiator clicks. You put your bag down and, for a second, you want to shout: I want to go home.\n\nYou're already home. At least, this is where your mail comes. You think of the kitchen you grew up in, the blue tile by the stove, the sound of someone setting another place at the table. You don't know whether you want to go back there or just get out of here.",
+    choices: [
+      ["Step outside and head to the Station", "station", "Take your keys. Look up the house you remember."],
+    ],
+  },
   station: {
     name: "Station", point: [103, 420],
-    purpose: "Start your walk to the house you remember as Home.",
+    purpose: "Choose a route to the house you grew up in.",
     rule: "The station is public. You don't need a pass to leave.",
-    story: "You remember the chipped blue tile in the kitchen. You save the old address as Home and check the map.",
+    story: "You were born here. You know which shops close early and where the sidewalk floods after rain. You still don’t know what you’d say if someone asked where you belong. You save your childhood address as Home and check the map.",
     choices: [
       ["Go to Garden Gate", "gate", "Check whether you can use the shortcut."],
       ["Go to the Market", "market", "Take a public sidewalk and meet Noor."],
@@ -45,10 +54,11 @@ const originalScenes = {
     name: "Old House", point: [538, 113],
     purpose: "Visit the address you saved as Home.",
     rule: "The current owner allows porch visits by invitation. You can't stay overnight.",
-    story: "The owner brings out a chair and a cup of tea. The blue tile is gone, and the spare room belongs to her daughter.",
+    story: "The owner brings out a chair and a cup of tea. The blue tile is gone. From the porch, you hear her daughter setting the table. You recognize the sound before you remember why it matters.",
     choices: [
       ["End here and keep the old address", "pinned", "Keep the house marked as Home on your map."],
       ["Go to the Courtyard", "yard", "Find out who can use the neighborhood's shared space."],
+      ["Keep walking without a destination", "leave", "Clear the destination for tonight and leave the porch."],
     ],
   },
   yard: {
@@ -67,6 +77,11 @@ const originalScenes = {
     story: "You keep the old address on your map. You can visit the porch when invited. When the door closes, you remember the kitchen exactly as it was this morning.",
     gps: "You can visit the Old House by invitation. Anyone can use the Courtyard before 6 p.m. Only key holders can enter after that.",
   },
+  leave: {
+    title: "No destination set.",
+    story: "You thank her for the tea and slip your phone into your pocket. You still have the key to your apartment. You could go back tonight. You could walk a little farther. For once, the next turn is yours to choose.",
+    gps: "Your apartment key still works. The Old House is open by invitation. You leave the next destination blank.",
+  },
   spare: {
     title: "You have a borrowed key.",
     story: "You return after six and let yourself in. Noor waves from outside. Your neighbor can lend you their key but the residents still control who can have one.",
@@ -81,6 +96,7 @@ const originalScenes = {
 
 const places = Object.keys(originalScenes).filter(id => originalScenes[id].point);
 const streets = [
+  ["room", "station", [[53, 375]]],
   ["station", "gate", [[180, 420], [180, 412]]],
   ["station", "market", [[103, 320], [130, 320]]],
   ["gate", "market", [[274, 280], [130, 280]]],
@@ -102,7 +118,7 @@ const englishUi = {
   here: "YOU ARE HERE", complete: "WALK COMPLETE",
   shared: "Shared keys approved", pass: "Visitor pass issued", noPass: "No visitor pass",
   access: "Access rule", outcome: "Who can enter now", again: "Walk again",
-  logStart: "Your walk begins at the station.",
+  logStart: "Your walk begins at your apartment.",
   privateLane: "PRIVATE LANE", river: "RIVER", north: "N",
   mapLocation: (name, rule) => `Neighborhood map. You are at ${name}. ${rule}`,
 };
@@ -162,7 +178,7 @@ function setLanguage(requested) {
 }
 
 function restart(focus = true) {
-  walk = { location: "station", stop: "station", log: [], pass: false, shared: false };
+  walk = { location: "room", stop: "room", log: [], pass: false, shared: false };
   render(focus);
 }
 
@@ -365,7 +381,8 @@ function drawMap(scene) {
     if (active && !restricted) drawLine(points, 5, "#145d60", [], true);
   }
   if (walk.shared) {
-    drawLine([scenes.market.point, ...streets[6][2], scenes.yard.point], 5, "#145d60", [], true);
+    const [, , bends] = streets.find(([from, to]) => from === "market" && to === "yard");
+    drawLine([scenes.market.point, ...bends, scenes.yard.point], 5, "#145d60", [], true);
   }
   context.font = "bold 13px monospace";
   context.fillStyle = "#714534";
@@ -412,7 +429,7 @@ function drawMap(scene) {
     }
     context.font = "bold 22px Georgia";
     const width = Math.min(context.measureText(name).width, 156);
-    const left = x - width / 2;
+    const left = Math.max(10, Math.min(x - width / 2, map.width - width - 10));
     context.fillStyle = here ? "#f8dfb9" : "#f7efe3";
     context.fillRect(left - 7, y + 15, width + 14, 28);
     context.fillStyle = "#292b38";

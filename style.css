@@ -78,7 +78,7 @@ canvas { display: block; width: 100%; height: auto; }
 .eyebrow { color: var(--rust); }
 .story h2 { font-size: clamp(2rem, 5vw, 3.2rem); margin: 7px 0 10px; }
 #purpose { font-weight: 600; }
-#narrative { color: var(--muted); font-family: var(--serif); font-size: 1.12rem; }
+#narrative { white-space: pre-line; color: var(--muted); font-family: var(--serif); font-size: 1.12rem; }
 .access { margin: 14px 0; background: #f0e0c9; color: #493521; border-left: 3px solid #a65b30; border-radius: 0 6px 6px 0; padding: 10px 12px; font-size: .94rem; }
 #choices-title { font-size: 1rem; margin: 17px 0 8px; }
 #choices { display: grid; gap: 8px; }
