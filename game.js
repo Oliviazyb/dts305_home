@@ -2,55 +2,80 @@
 
 const scenes = {
   station: {
-    name: "Station", point: [103, 420], title: "Set a destination.",
-    story: "You could still draw the kitchen from memory. The chipped blue tile, the window that stuck in rain. You pull out your phone and save the address under one word: Home.",
-    gps: "Fastest route found via Garden Gate.",
-    choices: [["Follow the fastest route", "gate"], ["Take the market sidewalk", "market"]],
+    name: "Station", point: [103, 420],
+    purpose: "Start your walk to the house you remember as Home.",
+    rule: "The station is public. You don't need a pass to leave.",
+    story: "You remember the chipped blue tile in the kitchen. You save the old address as Home and check the map.",
+    choices: [
+      ["Go to Garden Gate", "gate", "Check whether you can use the shortcut."],
+      ["Go to the Market", "market", "Take a public sidewalk and meet Noor."],
+    ],
   },
   gate: {
-    name: "Garden Gate", point: [274, 412], title: "The street has a lock.",
-    story: "The guide you remember called this a public lane. A guard points to the new fence. The lane is now maintained by the people whose names are already on his list.",
-    gps: "Recalculating. The direct lane to Home requires a resident credential.",
-    choices: [["Detour through the market", "market"], ["Apply for a visitor pass", "office"]],
+    name: "Garden Gate", point: [274, 412],
+    purpose: "A shortcut to the Old House.",
+    rule: "Only residents can use this gate. The Permit Office offers visitors a separate route.",
+    story: "A guard checks the residents' list. Your name isn't on it.",
+    choices: [
+      ["Go to the Market", "market", "Take the public route around the fence."],
+      ["Go to the Permit Office", "office", "Ask about a temporary visitor pass."],
+    ],
   },
   office: {
-    name: "Permit Office", point: [461, 427], title: "A simpler name.",
-    story: "The kiosk flags the spacing in your name. The clerk offers to print the first syllable and asks you to leave your strongly scented lunch at the desk. This is the shortest route still available to you.",
-    gps: "Temporary access available. Visiting permission expires at dusk.",
-    choices: [["Accept the temporary pass", "porch", "pass"], ["Keep your name and take the sidewalk", "market"]],
+    name: "Permit Office", point: [461, 427],
+    purpose: "Get a temporary pass for a separate route to the Old House.",
+    rule: "The pass expires at dusk. The clerk asks you to shorten your name on the pass and leave your lunch at the desk.",
+    story: "The kiosk flags the spaces in your name. The clerk offers to print only the first syllable.",
+    choices: [
+      ["Accept the visitor pass", "porch", "Use the shortened name, leave your lunch, and go to the Old House.", "pass"],
+      ["Decline and go to the Market", "market", "Keep your full name and your lunch. No pass needed."],
+    ],
   },
   market: {
-    name: "Market", point: [130, 222], title: "Someone knows the way.",
-    story: "Noor is folding the awning at the corner shop. She's lived above it for eleven years. Her building still uses a guest buzzer for her deliveries. She can walk you to the old house or introduce you to the people reopening the courtyard.",
-    gps: "Two public routes available. Walking with Noor adds six minutes.",
-    choices: [["Walk with Noor to the courtyard", "yard"], ["Ask Noor to show you the old house", "porch"]],
+    name: "Market", point: [130, 222],
+    purpose: "Meet Noor, who knows the public paths to the Old House and the Courtyard.",
+    rule: "The market and its sidewalks are open to everyone.",
+    story: "Noor has lived above the corner shop for eleven years. Her building still lists her as a guest. She offers to walk with you.",
+    choices: [
+      ["Go to the Courtyard with Noor", "yard", "Meet the neighbors and help decide who gets a key."],
+      ["Go to the Old House with Noor", "porch", "Visit the address you saved as Home."],
+    ],
   },
   porch: {
-    name: "Old Address", point: [538, 113], title: "You have arrived.",
-    story: "The woman at the door brings out a chair and a cup of tea. The blue tile is gone. When you ask if you can stay past dusk, she takes the cup inside and says the spare room belongs to her daughter.",
-    gps: "Destination reached. Access to stay is unavailable.",
-    choices: [["Keep the address pinned", "pinned"], ["Bring the memory to the courtyard", "yard"]],
+    name: "Old House", point: [538, 113],
+    purpose: "Visit the address you saved as Home.",
+    rule: "The current owner allows porch visits by invitation. You can't stay overnight.",
+    story: "The owner brings out a chair and a cup of tea. The blue tile is gone, and the spare room belongs to her daughter.",
+    choices: [
+      ["End here and keep the old address", "pinned", "Keep the house marked as Home on your map."],
+      ["Go to the Courtyard", "yard", "Find out who can use the neighborhood's shared space."],
+    ],
   },
   yard: {
-    name: "Courtyard", point: [361, 203], title: "Who gets a key?",
-    story: "The courtyard has a table and a roof. Noor and the neighbors are deciding whether the side gate should still close at six. A resident offers you their personal spare key. Noor asks if you'll help bring a shared access proposal to the vote.",
-    gps: "Public passage ends at six. After-hours access depends on the key policy.",
-    choices: [["Help propose shared keys and closing shifts", "shared", "shared"], ["Accept one resident's spare key", "spare"], ["Leave the pin at the old address", "pinned"]],
+    name: "Courtyard", point: [361, 203],
+    purpose: "Help decide who can use the neighborhood's shared courtyard.",
+    rule: "Everyone can enter until 6 p.m. After that, only key holders can enter.",
+    story: "A resident offers you their spare key. Noor asks you to help propose a shared set of keys and a schedule for closing the gate.",
+    choices: [
+      ["Propose shared keys", "shared", "Ask the neighbors to vote on shared access and closing shifts.", "shared"],
+      ["Borrow the spare key", "spare", "You can come back after 6 p.m. Noor still needs a key."],
+      ["End here and keep the old address", "pinned", "Leave the courtyard access rules as they are."],
+    ],
   },
   pinned: {
-    name: "Old Address", title: "The pin stays.",
+    title: "The old address stays pinned.",
     story: "You keep the old address on your map. You can visit the porch when invited. When the door closes, you remember the kitchen exactly as it was this morning.",
-    gps: "YOU · Visit by invitation. NOOR · Public sidewalk. COURTYARD · Residents after six.",
+    gps: "You can visit the Old House by invitation. Anyone can use the Courtyard before 6 p.m. Only key holders can enter after that.",
   },
   spare: {
-    name: "Courtyard", title: "A key for one.",
+    title: "You have a borrowed key.",
     story: "You return after six and let yourself in. Noor waves from outside. Your neighbor can lend you their key but the residents still control who can have one.",
-    gps: "YOU · Borrowed access. NOOR · Daytime access. GATE · Resident-controlled.",
+    gps: "You can enter after 6 p.m. with the borrowed key. Noor can enter during public hours.",
   },
   shared: {
-    name: "Courtyard", title: "A route worth keeping.",
+    title: "You and Noor share access.",
     story: "The neighbors vote to try the proposal for a month. Noor puts her name down for Friday closings and hands you a second key. On your phone, the old address is still starred. You add the courtyard beside it.",
-    gps: "YOU AND NOOR · Shared after-hours access for one month. GATE · Reviewed together at the next vote.",
+    gps: "You and Noor can enter after 6 p.m. for one month. The neighbors will review the rules together.",
   },
 };
 
@@ -69,40 +94,56 @@ const streets = [
 const map = document.querySelector("#map");
 const context = map.getContext("2d");
 const elements = Object.fromEntries(
-  ["reset", "guide", "help", "map-status", "position", "scene-title", "narrative", "navigation", "choices", "log-count", "log"]
+  ["reset", "guide", "help", "map-status", "position", "scene-title", "purpose", "narrative", "rule-label", "navigation", "choices-title", "choices", "place-list", "log-count", "log"]
     .map(id => [id, document.getElementById(id)])
 );
 
 let walk;
 
 function restart() {
-  walk = { location: "station", log: [], pass: false, shared: false };
+  walk = { location: "station", stop: "station", log: [], pass: false, shared: false };
   render();
 }
 
-function choose([label, next, flag]) {
+function choose([label, next, , flag]) {
   const from = scenes[walk.location].name;
   if (flag) walk[flag] = true;
   walk.log.push(`${from} — ${label}.`);
   walk.location = next;
+  if (scenes[next].point) walk.stop = next;
   render();
 }
 
 function render() {
   const scene = scenes[walk.location];
-  elements.position.textContent = scene.choices ? `CURRENT STOP / ${scene.name}` : "WALK COMPLETE";
-  elements["map-status"].textContent = walk.shared ? "SHARED ACCESS" : walk.pass ? "TEMPORARY PASS" : "PUBLIC ACCESS";
-  elements["scene-title"].textContent = scene.title;
+  const ended = !scene.choices;
+  elements.position.textContent = ended ? "WALK COMPLETE" : "YOU ARE HERE";
+  elements["map-status"].textContent = walk.shared ? "Shared keys approved" : walk.pass ? "Visitor pass issued" : "No visitor pass";
+  elements["scene-title"].textContent = ended ? scene.title : scene.name;
+  elements.purpose.textContent = scene.purpose ?? "";
+  elements.purpose.hidden = ended;
   elements.narrative.textContent = scene.story;
-  elements.navigation.textContent = scene.gps;
+  elements["rule-label"].textContent = ended ? "Who can enter now" : "Access rule";
+  elements.navigation.textContent = ended ? scene.gps : scene.rule;
+  elements["choices-title"].hidden = ended;
   elements.choices.replaceChildren(...(scene.choices ?? [["Walk again"]]).map((choice, index) => {
+    const [label, , detail] = choice;
     const button = document.createElement("button");
+    const copy = document.createElement("span");
+    const title = document.createElement("strong");
     const shortcut = document.createElement("kbd");
     button.type = "button";
     button.className = "choice";
-    shortcut.textContent = scene.choices ? String(index + 1) : "↺";
+    title.textContent = label;
+    copy.append(title);
+    if (detail) {
+      const note = document.createElement("small");
+      note.textContent = detail;
+      copy.append(note);
+    }
+    shortcut.textContent = ended ? "↺" : String(index + 1);
     shortcut.setAttribute("aria-hidden", "true");
-    button.append(choice[0], shortcut);
+    button.append(copy, shortcut);
     button.onclick = scene.choices ? () => choose(choice) : () => restart();
     return button;
   }));
@@ -146,7 +187,7 @@ function drawMap(scene) {
   const routes = streets.map(([from, to, bends]) => ({
     points: [scenes[from].point, ...bends, scenes[to].point],
     active: (from === walk.location && open.has(to)) || (to === walk.location && open.has(from)),
-    restricted: (from === "gate" && to === "porch") || (from === "office" && to === "porch" && !walk.pass && !open.has("porch")),
+    restricted: (from === "gate" && to === "porch") || (from === "office" && to === "porch" && !walk.pass),
   }));
   for (const { points, active, restricted } of routes) {
     drawLine(points, 15, "#fbf7ea");
@@ -165,10 +206,9 @@ function drawMap(scene) {
   context.fillText("RIVER", 0, 0);
   context.restore();
 
-  const current = places.find(id => scenes[id].name === scene.name);
   for (const id of places) {
     const { point: [x, y], name } = scenes[id];
-    const here = id === current;
+    const here = id === walk.stop;
     context.beginPath();
     context.arc(x, y, here ? 12 : 8, 0, Math.PI * 2);
     context.fillStyle = here ? "#a33d26" : "#315744";
@@ -183,7 +223,7 @@ function drawMap(scene) {
     context.fillStyle = "#242a24";
     context.fillText(name, x, y + 34);
   }
-  map.setAttribute("aria-label", `Neighborhood map. You are at ${scene.name}. ${scene.gps}`);
+  map.setAttribute("aria-label", `Neighborhood map. You are at ${scenes[walk.stop].name}. ${scene.rule ?? scene.gps}`);
 }
 
 elements.help.onclick = () => elements.guide.showModal();
@@ -195,6 +235,15 @@ document.addEventListener("keydown", event => {
   const choice = scenes[walk.location].choices?.[index];
   if (choice) choose(choice);
 });
+
+elements["place-list"].replaceChildren(...places.flatMap(id => {
+  const { name, purpose, rule } = scenes[id];
+  const term = document.createElement("dt");
+  const description = document.createElement("dd");
+  term.textContent = name;
+  description.textContent = `${purpose} ${rule}`;
+  return [term, description];
+}));
 
 restart();
 elements.guide.showModal();
