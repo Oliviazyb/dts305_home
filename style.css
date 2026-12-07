@@ -90,6 +90,7 @@ canvas { display: block; width: 100%; height: auto; }
 .ending-dialog h2 { font-size: clamp(1.65rem, 5vw, 2.45rem); margin-top: 0; }
 .ending-dialog img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid var(--line); border-radius: 8px; background: #e8ddca; }
 .ending-dialog p { margin-top: 12px; color: var(--muted); font-family: var(--serif); font-size: 1.08rem; }
+#ending-reflection { color: #51371f; font-style: italic; text-align: center; }
 .ending-dialog form { display: flex; justify-content: flex-end; margin-top: 12px; }
 .ending-dialog .choice { background: #79441f; border-color: #79441f; color: white; padding-inline: 17px; }
 .ending-dialog .choice:hover { background: #603418; }

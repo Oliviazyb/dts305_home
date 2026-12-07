@@ -81,6 +81,7 @@ const originalScenes = {
   },
   leave: {
     title: "No destination set.",
+    reflection: "Who am I? Where do I come from? Where am I going?",
     art: "no-destination",
     artAlt: "The traveler walks into the snowy evening, with two paths ahead.",
     story: "You thank her for the tea and slip your phone into your pocket. You still have the key to your apartment. You could go back tonight. You could walk a little farther. For once, the next turn is yours to choose.",
@@ -118,7 +119,7 @@ const streets = [
 const map = document.querySelector("#map");
 const context = map.getContext("2d");
 const elements = Object.fromEntries(
-  ["reset", "guide", "help", "map-status", "position", "scene-title", "purpose", "narrative", "rule-label", "navigation", "choices-title", "choices", "place-list", "log-count", "log", "footer-title", "opening-dialog", "opening-image", "apartment-illustration", "apartment-image", "ending-dialog", "ending-title", "ending-image", "ending-story"]
+  ["reset", "guide", "help", "map-status", "position", "scene-title", "purpose", "narrative", "rule-label", "navigation", "choices-title", "choices", "place-list", "log-count", "log", "footer-title", "opening-dialog", "opening-image", "apartment-illustration", "apartment-image", "ending-dialog", "ending-title", "ending-image", "ending-reflection", "ending-story"]
     .map(id => [id, document.getElementById(id)])
 );
 
@@ -206,6 +207,8 @@ function choose(index) {
     elements["ending-title"].textContent = scene.title;
     elements["ending-image"].alt = scene.artAlt;
     elements["ending-image"].src = `assets/ending-${scene.art}.jpg`;
+    elements["ending-reflection"].textContent = scene.reflection ?? "";
+    elements["ending-reflection"].hidden = !scene.reflection;
     elements["ending-story"].textContent = scene.story;
     elements["ending-dialog"].showModal();
   }

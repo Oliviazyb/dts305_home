@@ -99,6 +99,7 @@ const translations = {
       },
       leave: {
         title: "还没有设定目的地。",
+        reflection: "我是谁？我从哪里来？我要到哪里去？",
         artAlt: "主角走进雪夜，前方的人行道分成两条路。",
         story: "你谢过屋主，把手机收进口袋。公寓的钥匙还在。今晚你可以回去，也可以再走一段。这一次，下个路口往哪拐，由你自己决定。",
         gps: "公寓仍可用钥匙进入，旧屋仍需屋主邀请。下一站暂时留空。",
@@ -214,6 +215,7 @@ const translations = {
       },
       leave: {
         title: "Aucune destination définie.",
+        reflection: "Qui suis-je ? D’où est-ce que je viens ? Où est-ce que je vais ?",
         artAlt: "Le personnage marche dans la neige. Deux chemins s’ouvrent devant lui.",
         story: "Vous la remerciez pour le thé et glissez votre téléphone dans votre poche. Vous avez toujours la clé de votre appartement. Vous pourriez y rentrer ce soir. Vous pourriez aussi marcher encore un peu. Pour une fois, c’est à vous de décider où tourner.",
         gps: "Vous avez toujours accès à votre appartement. L’Ancienne maison reste accessible sur invitation. Vous laissez la prochaine destination vide.",
