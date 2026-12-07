@@ -25,6 +25,12 @@
     <form method="dialog"><button id="close-guide" class="choice" autofocus>Close</button></form>
   </dialog>
   <div class="workspace">
+    <section class="map-panel" aria-labelledby="map-title">
+      <div class="map-head"><h2 id="map-title">The neighborhood</h2><span id="map-status"></span></div>
+      <div class="map-body"><canvas id="map" width="720" height="530" aria-label="Neighborhood route map" role="img"></canvas></div>
+      <div class="legend"><span><i class="dot current"></i> You</span><span><i class="dot route"></i> Open route</span><span><i class="dot closed"></i> Restricted</span></div>
+      <details class="place-directory"><summary>Places and access rules</summary><dl id="place-list"></dl></details>
+    </section>
     <section class="story" aria-labelledby="scene-title">
       <div class="eyebrow" id="position"></div>
       <h2 id="scene-title" tabindex="-1"></h2>
@@ -36,12 +42,6 @@
       <p id="narrative"></p>
       <h3 id="choices-title">What would you like to do?</h3>
       <div id="choices"></div>
-    </section>
-    <section class="map-panel" aria-labelledby="map-title">
-      <div class="map-head"><h2 id="map-title">The neighborhood</h2><span id="map-status"></span></div>
-      <div class="map-body"><canvas id="map" width="720" height="530" aria-label="Neighborhood route map" role="img"></canvas></div>
-      <div class="legend"><span><i class="dot current"></i> You</span><span><i class="dot route"></i> Open route</span><span><i class="dot closed"></i> Restricted</span></div>
-      <details class="place-directory"><summary>Places and access rules</summary><dl id="place-list"></dl></details>
     </section>
   </div>
   <details class="journal"><summary>Walk log <span id="log-count"></span></summary><ol id="log"></ol></details>
